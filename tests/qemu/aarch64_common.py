@@ -14,6 +14,8 @@ IMAGES = Path(os.environ.get("ELP_IMAGES", Path.home() / "br-out/aarch64/images"
 if not (IMAGES / "u-boot.bin").exists():
     IMAGES = Path.home() / "elp-images/aarch64"
 HOST_BIN = Path(os.environ.get("ELP_HOST_BIN", Path.home() / "br-out/aarch64/host/bin"))
+if not (HOST_BIN / "mkimage-signed").exists():
+    HOST_BIN = IMAGES / "host-bin"  # saved copy next to the saved images
 OUT = RESULTS / "aarch64"
 
 
