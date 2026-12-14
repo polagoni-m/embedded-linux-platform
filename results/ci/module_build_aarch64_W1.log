@@ -1,0 +1,18 @@
+$ make -C <buildroot linux-6.18.7 tree, aarch64 config> M=drivers/elp-tmp105 ARCH=arm64 CROSS_COMPILE=aarch64-linux- W=1 modules
+make: Entering directory '~/br-out/aarch64/build/linux-6.18.7'
+  CC [M]  elp_tmp105.o
+  MODPOST Module.symvers
+  CC [M]  elp_tmp105.mod.o
+  CC [M]  .module-common.o
+  LD [M]  elp_tmp105.ko
+make: Leaving directory '~/br-out/aarch64/build/linux-6.18.7'
+exit=0
+license:        GPL
+description:    TI TMP105 temperature sensor IIO driver
+author:         Mayank Goud Polagoni
+alias:          of:N*T*Cti,tmp105C*
+alias:          of:N*T*Cti,tmp105
+alias:          i2c:tmp105
+depends:        
+name:           elp_tmp105
+vermagic:       6.18.7 SMP mod_unload aarch64

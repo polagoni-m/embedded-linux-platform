@@ -1,0 +1,35 @@
+make: Entering directory '~/scratch-kmod/linux-6.18.7'
+make[1]: Entering directory '~/scratch-kmod/module'
+  CC [M]  elp_tmp105.o
+  MODPOST Module.symvers
+WARNING: ~/scratch-kmod/linux-6.18.7/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: "i2c_register_driver" [elp_tmp105.ko] undefined!
+WARNING: modpost: "i2c_smbus_write_byte_data" [elp_tmp105.ko] undefined!
+WARNING: modpost: "i2c_smbus_read_byte_data" [elp_tmp105.ko] undefined!
+WARNING: modpost: "_dev_err" [elp_tmp105.ko] undefined!
+WARNING: modpost: "sysfs_emit" [elp_tmp105.ko] undefined!
+WARNING: modpost: "mutex_lock" [elp_tmp105.ko] undefined!
+WARNING: modpost: "mutex_unlock" [elp_tmp105.ko] undefined!
+WARNING: modpost: "i2c_del_driver" [elp_tmp105.ko] undefined!
+WARNING: modpost: "kstrtouint" [elp_tmp105.ko] undefined!
+WARNING: modpost: "usleep_range_state" [elp_tmp105.ko] undefined!
+WARNING: modpost: suppressed 13 unresolved symbol warnings because there were too many)
+  CC [M]  elp_tmp105.mod.o
+  CC [M]  .module-common.o
+  LD [M]  elp_tmp105.ko
+make[1]: Leaving directory '~/scratch-kmod/module'
+make: Leaving directory '~/scratch-kmod/linux-6.18.7'
+license:        GPL
+alias:          of:N*T*Cti,tmp105C*
+alias:          of:N*T*Cti,tmp105
+alias:          i2c:tmp105
+vermagic:       6.18.7 SMP preempt mod_unload aarch64
+kmod-build OK: arm64, Linux 6.18.7
+
+real	0m23.130s
+user	0m21.052s
+sys	0m9.159s

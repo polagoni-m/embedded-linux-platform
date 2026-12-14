@@ -1,0 +1,33 @@
+$ cmake -S daemon -B build/daemon -DELP_BUILD_TESTS=ON && cmake --build build/daemon && ctest --test-dir build/daemon -V
+build rc=1  (grep rc 1 = no warnings/errors)
+Done constructing a list of tests
+Added 0 tests to meet fixture requirements
+
+1: Test command: build/daemon/elp_unit_tests
+1: Working Directory: build/daemon
+1: Test timeout computed to be: 10000000
+1: [ OK ] crc32 check value
+1: [ OK ] packet header layout
+1: [ OK ] float fields are big-endian IEEE-754
+1:     golden=54550101000000010000000200000000000000000000000341c8000044bb8000000000000000000000000000000000000000000000000100000000001644be86
+1: [ OK ] golden packet bytes
+1: [ OK ] decode round trip
+1: [ OK ] every single-bit flip is rejected
+1: [ OK ] wrong size / magic / version / kind rejected
+1: [ OK ] parse_int / parse_double
+1: [ OK ] split_host_port
+1: [ OK ] find IIO device by name
+1: [ OK ] read and scale a fake sensor
+1: [ OK ] sensor errors are reported, not hidden
+1: 12/12 tests passed (51 checks)
+1/2 Test #1: unit .............................   Passed    0.00 sec
+
+2: Test command: build/daemon/telemetryd "--selftest"
+2: Working Directory: build/daemon
+2: Test timeout computed to be: 10000000
+2: selftest ok
+2/2 Test #2: selftest .........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.01 sec

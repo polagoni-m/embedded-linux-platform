@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: MIT
+# Fast checks only. The Buildroot images and the QEMU boot, verified-boot and
+# A/B OTA tests take tens of minutes and several GB, so they are run locally
+# (see docs/reproduce.md) and their logs are committed under results/.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  daemon:
+    name: telemetryd host build + unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cmake g++
+      - run: cmake -S daemon -B build/daemon -DCMAKE_BUILD_TYPE=Release -DELP_BUILD_TESTS=ON
+      - run: cmake --build build/daemon -j"$(nproc)"
+      - run: ctest --test-dir build/daemon --output-on-failure
+
+  kernel-module:
+    name: elp_tmp105 module (${{ matrix.arch }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [arm64, arm]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y flex bison bc libssl-dev libelf-dev \
+            gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+      - uses: actions/cache@v4
+        with:
+          path: ~/linux-6.18.7.tar.xz
+          key: linux-6.18.7-tarball
+      - run: |
+          [ -f ~/linux-6.18.7.tar.xz ] || curl -fsSL -o ~/linux-6.18.7.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.7.tar.xz
+          scripts/ci_kmod_build.sh ${{ matrix.arch }} ~/linux-6.18.7.tar.xz
+
+  hdl-sim:
+    name: cocotb (Verilator)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy python3-scipy python3-pip
+      - run: pip install --break-system-packages cocotb==1.9.2 pytest
+      - run: hdl/scripts/run_cocotb.sh
+
+  hdl-formal:
+    name: SymbiYosys (SPI slave)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys
+      - name: install sby matching the apt yosys
+        run: |
+          git clone --depth 1 --branch yosys-0.33 https://github.com/YosysHQ/sby.git /tmp/sby
+          sudo make -C /tmp/sby install PREFIX=/usr/local
+      - run: hdl/scripts/run_formal.sh
+
+  hdl-synth:
+    name: Yosys + nextpnr (iCE40 UP5K, ECP5 25F)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys nextpnr-ice40 nextpnr-ecp5 fpga-icestorm python3
+      - run: hdl/scripts/synth.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synth-reports
+          path: |
+            hdl/results/synth
+            hdl/build/*.bin
