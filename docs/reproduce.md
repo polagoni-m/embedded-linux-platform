@@ -57,6 +57,9 @@ cmake -S daemon -B build/daemon -DELP_BUILD_TESTS=ON && cmake --build build/daem
 python -m pytest -v tests/qemu/test_vexpress_sensor.py
 python -m pytest -v tests/qemu/test_aarch64_vboot.py
 python -m pytest -v tests/qemu/test_aarch64_ota.py
+python -m pytest -v tests/qemu/test_aarch64_env_lockdown.py   # known gap, xfail
+# elp-ota slot bookkeeping (host, no QEMU)
+python -m pytest -v tests/host/test_elp_ota_cli.py
 python scripts/measure_boot.py --runs 10
 # kernel module against a kernel.org tree (what CI runs)
 scripts/ci_kmod_build.sh arm64 ~/br-dl/linux/linux-6.18.7.tar.xz
