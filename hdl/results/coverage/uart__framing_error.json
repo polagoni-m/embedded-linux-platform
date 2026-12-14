@@ -1,0 +1,18 @@
+{
+  "byte_value": {
+    "bins": 256,
+    "hit": 256,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 1
+  },
+  "event": {
+    "bins": 3,
+    "hit": 2,
+    "percent": 66.7,
+    "missed": [
+      "glitch_rejected"
+    ],
+    "min_hits": 0
+  }
+}

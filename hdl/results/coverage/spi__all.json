@@ -1,0 +1,30 @@
+{
+  "read_addr": {
+    "bins": 14,
+    "hit": 14,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 16
+  },
+  "write_addr": {
+    "bins": 14,
+    "hit": 14,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 1
+  },
+  "burst_len": {
+    "bins": 3,
+    "hit": 3,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 99
+  },
+  "event": {
+    "bins": 4,
+    "hit": 4,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 1
+  }
+}

@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797252143" />
+    <testcase name="impulse_response" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="85" time="0.023046016693115234" sim_time_ns="4500.001" ratio_time="195261.55256775155" />
+    <testcase name="step_response" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="97" time="0.03908801078796387" sim_time_ns="8500.001" ratio_time="217458.0089559675" />
+    <testcase name="random_bit_exact" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="107" time="2.001734733581543" sim_time_ns="420100.00100000005" ratio_time="209867.96799411523" />
+    <testcase name="saturation" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="117" time="0.1081693172454834" sim_time_ns="23620.00099999999" ratio_time="218361.37641874817" />
+    <testcase name="sine_lowpass" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="130" time="0.9168455600738525" sim_time_ns="168200.001" ratio_time="183455.1077353217" />
+    <testcase name="valid_held_high" classname="test_fir" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_fir.py" lineno="148" time="0.01041722297668457" sim_time_ns="2625.0010000000475" ratio_time="251986.63846163457" />
+  </testsuite>
+</testsuites>

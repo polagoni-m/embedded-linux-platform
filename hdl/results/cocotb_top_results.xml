@@ -1,0 +1,15 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1797252168" />
+    <testcase name="id_and_version" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="64" time="0.02791881561279297" sim_time_ns="5850.001" ratio_time="209536.14512642188" />
+    <testcase name="scratch_write_read" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="72" time="0.5725905895233154" sim_time_ns="134500.00100000002" ratio_time="234897.33059003283" />
+    <testcase name="burst_auto_increment" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="82" time="0.04871678352355957" sim_time_ns="11860.00099999999" ratio_time="243447.94837008195" />
+    <testcase name="random_register_ops" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="93" time="2.39276385307312" sim_time_ns="614260.0009999999" ratio_time="256715.68057628497" />
+    <testcase name="cs_abort_mid_byte" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="123" time="0.03973269462585449" sim_time_ns="10250.001000000047" ratio_time="257973.9707190728" />
+    <testcase name="max_sclk_rate" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="138" time="0.05080366134643555" sim_time_ns="13540.001000000047" ratio_time="266516.24393110856" />
+    <testcase name="uart_loopback_via_spi" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="148" time="3.947967052459717" sim_time_ns="445300.00099999993" ratio_time="112792.22827418557" />
+    <testcase name="uart_error_flags" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="167" time="0.13973593711853027" sim_time_ns="38500.00099999993" ratio_time="275519.6822943443" />
+    <testcase name="fir_via_spi" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="186" time="1.4891066551208496" sim_time_ns="380260.00100000016" ratio_time="255361.15878089328" />
+    <testcase name="writes_to_read_only_ignored" classname="test_top" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_top.py" lineno="210" time="0.13082194328308105" sim_time_ns="34180.00099999993" ratio_time="261271.16095530713" />
+  </testsuite>
+</testsuites>

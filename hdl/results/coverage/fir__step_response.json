@@ -1,0 +1,41 @@
+{
+  "input_range": {
+    "bins": 8,
+    "hit": 3,
+    "percent": 37.5,
+    "missed": [
+      "b0",
+      "b1",
+      "b2",
+      "b3",
+      "b6"
+    ],
+    "min_hits": 0
+  },
+  "output_sign": {
+    "bins": 3,
+    "hit": 3,
+    "percent": 100.0,
+    "missed": [],
+    "min_hits": 5
+  },
+  "saturation": {
+    "bins": 2,
+    "hit": 0,
+    "percent": 0.0,
+    "missed": [
+      "pos",
+      "neg"
+    ],
+    "min_hits": 0
+  },
+  "backpressure": {
+    "bins": 2,
+    "hit": 1,
+    "percent": 50.0,
+    "missed": [
+      "valid_held_while_busy"
+    ],
+    "min_hits": 0
+  }
+}
