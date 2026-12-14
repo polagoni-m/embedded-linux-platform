@@ -75,7 +75,8 @@ target and is driven by `test_vexpress_sensor.py::test_read_latency`.
 | Item | Size |
 |---|---|
 | `~/br-dl` (sources and toolchains) | about 0.5 GB |
-| `~/br-out/aarch64` after the build | about 2.3 GB |
+| `~/br-out/aarch64` after the build | about 2.9 GB, measured with finished package build directories emptied during the build (Buildroot keeps them by default, so expect more) |
+| Saved aarch64 images (`~/elp-images/aarch64`) | about 120 MB |
 
 The aarch64 target excludes unused kernel sources (`br2-external/external.mk`).
 Run `make O=... clean` when you are done with a target.
