@@ -1,0 +1,50 @@
+# SymbiYosys: SPI slave FSM properties (see `ifdef FORMAL in rtl/spi_slave.sv)
+#   prove       : unbounded proof with ABC's PDR (property-directed
+#                 reachability): every assertion holds in every reachable state
+#   bmc         : bounded model check, 40 cycles, ABC bmc3
+#   reach_we    : a write strobe is reachable           } each target is a
+#   reach_re    : a read strobe in the data phase is    } negated assertion;
+#   reach_burst : two writes in one CS frame are        } expected result FAIL
+#                 (the counterexample trace is the cover trace)
+# SBY's native cover mode needs an SMT solver; with the Ubuntu 24.04 z3 and
+# boolector packages it hung or crashed, so reachability uses ABC instead.
+[tasks]
+prove
+bmc
+reach_we
+reach_re
+reach_burst
+
+[options]
+# ABC reports the failing frame itself; replaying the trace through
+# yosys-smtbmc needs yices (not packaged) or z3, which hangs on this model
+# with the Ubuntu 24.04 packages, so no VCD trace is written.
+aigsmt none
+prove: mode prove
+bmc: mode bmc
+bmc: depth 40
+reach_we: mode bmc
+reach_we: depth 120
+reach_re: mode bmc
+reach_re: depth 120
+reach_burst: mode bmc
+reach_burst: depth 120
+
+[engines]
+prove: abc pdr
+bmc: abc bmc3
+reach_we: abc bmc3
+reach_re: abc bmc3
+reach_burst: abc bmc3
+
+[script]
+prove: read -formal spi_slave.sv
+bmc: read -formal spi_slave.sv
+reach_we: read -formal -DCOVER_ID=0 spi_slave.sv
+reach_re: read -formal -DCOVER_ID=1 spi_slave.sv
+reach_burst: read -formal -DCOVER_ID=2 spi_slave.sv
+prep -top spi_slave
+async2sync
+
+[files]
+../rtl/spi_slave.sv
