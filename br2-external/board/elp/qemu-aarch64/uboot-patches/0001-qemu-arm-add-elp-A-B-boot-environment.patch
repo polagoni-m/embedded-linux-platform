@@ -1,0 +1,42 @@
+From: polagoni-m <polagoni-m@users.noreply.github.com>
+Subject: [PATCH] qemu-arm: add elp A/B boot environment
+
+Adds board/emulation/qemu-arm/elp-ab.env, selected with
+CONFIG_ENV_SOURCE_FILE="elp-ab" (see uboot.fragment). Source of truth is
+br2-external/board/elp/qemu-aarch64/elp-ab.env; regenerate this patch with
+scripts/gen_uboot_env_patch.py after editing it.
+
+---
+ board/emulation/qemu-arm/elp-ab.env | 22 +
+ 1 file changed, 22 insertions(+)
+ create mode 100644 board/emulation/qemu-arm/elp-ab.env
+
+diff --git a/board/emulation/qemu-arm/elp-ab.env b/board/emulation/qemu-arm/elp-ab.env
+new file mode 100644
+--- /dev/null
++++ b/board/emulation/qemu-arm/elp-ab.env
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * embedded-linux-platform: default U-Boot environment for qemu_arm64.
++ * A/B slot selection compatible with RAUC's "uboot" bootloader backend
++ * (BOOT_ORDER, BOOT_<slot>_LEFT). Every boot attempt decrements the chosen
++ * slot's counter before booting; userspace resets it with
++ * "elp-ota mark-good" once the health check passes.
++ */
++stdin=serial
++stdout=serial
++stderr=serial
++fdt_high=0xffffffff
++initrd_high=0xffffffff
++loadaddr=0x48000000
++bootargs_base=console=ttyAMA0 rootwait panic=5
++BOOT_ORDER=A B
++BOOT_A_LEFT=3
++BOOT_B_LEFT=3
++elp_pick=setenv elp_part; setenv elp_slot; for s in ${BOOT_ORDER}; do if test -z "${elp_part}"; then if test "${s}" = "A" && test ${BOOT_A_LEFT} -gt 0; then setexpr BOOT_A_LEFT ${BOOT_A_LEFT} - 1; setenv elp_part 2; setenv elp_slot A; elif test "${s}" = "B" && test ${BOOT_B_LEFT} -gt 0; then setexpr BOOT_B_LEFT ${BOOT_B_LEFT} - 1; setenv elp_part 3; setenv elp_slot B; fi; fi; done
++elp_noslot=echo "elp: no slot has attempts left, resetting counters"; setenv BOOT_A_LEFT 3; setenv BOOT_B_LEFT 3; saveenv; reset
++elp_boot=run elp_pick; if test -z "${elp_part}"; then run elp_noslot; fi; echo "elp: booting slot ${elp_slot} (BOOT_ORDER=${BOOT_ORDER} A_LEFT=${BOOT_A_LEFT} B_LEFT=${BOOT_B_LEFT})"; saveenv; setenv bootargs "${bootargs_base} root=/dev/vda${elp_part} rauc.slot=${elp_slot}"; if ext4load virtio 0:${elp_part} ${loadaddr} /boot/fitImage; then bootm ${loadaddr}; fi; echo "elp: slot ${elp_slot} did not boot (missing image or FIT verification failed), resetting"; reset
++bootcmd=run elp_boot
+--
+2.43.0
