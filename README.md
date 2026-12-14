@@ -161,6 +161,8 @@ Tests in `tests/qemu/test_vexpress_sensor.py` cover:
   * `-K` puts the public key into U-Boot's control DTB with
     `required = "conf"`.
   * Legacy (unsigned) image formats are disabled in U-Boot.
+  * Only `bootm` enforces the signature; other boot paths and the
+    environment are not locked down yet (see Limitations).
   * See [docs/verified-boot.md](docs/verified-boot.md).
 * **A/B update.**
   * Bundles are a tar of manifest, CMS signature and gzip rootfs.
@@ -268,29 +270,54 @@ was run locally with the same commands.
 
 ## Limitations
 
-* **Emulation only.**
-  * Every boot, driver and update result comes from QEMU. The TMP105 is
-    QEMU's model, the I2C controller is emulated, and timing reflects TCG
-    emulation.
-  * The HDL was simulated (Verilator) and synthesised, but never loaded on
-    an FPGA. Fmax is nextpnr's static timing estimate. iCE40 misses its
+* **QEMU only, no board.**
+  * Every boot, driver and update result comes from QEMU. Nothing has run
+    on a physical board.
+  * The I2C sensor is QEMU's TMP105 model on the vexpress-a9 machine
+    (32-bit), behind QEMU's emulated SBCon I2C controller. The aarch64
+    `virt` target has no I2C bus, so there the daemon runs in heartbeat
+    (no-sensor) mode.
+  * Boot times and driver latencies are TCG (no KVM) wall-clock times on a
+    shared WSL2 host. They depend on host load and say nothing about a
+    real Cortex-A9 or Cortex-A53.
+* **HDL.**
+  * Simulated with Verilator and synthesised, but never loaded on an FPGA.
+  * Fmax is nextpnr's static timing estimate. iCE40 UP5K misses its
     48 MHz target (46.31 MHz).
-* **Chain of trust.**
-  * The chain starts at U-Boot. QEMU hands U-Boot its control DTB, which
-    holds the key, through `-dtb`. Nothing authenticates `u-boot.bin` or
-    that DTB.
-  * On hardware, a ROM or TF-A stage would verify U-Boot and the key would
-    be fused or built in.
+  * Formal reachability uses negated assertions checked with ABC BMC
+    (`reach_*` tasks), not SBY `cover` mode, because the packaged SMT
+    solvers hung. The formal properties cover the SPI control path
+    (strobes, FSM, MISO timing); data values are checked by the cocotb
+    benches.
+* **Chain of trust and verified boot scope.**
+  * The chain starts at U-Boot. The control DTB that holds the public key
+    comes from QEMU (`-dtb`). Nothing authenticates `u-boot.bin` or that
+    DTB. On hardware, a ROM or TF-A stage would verify U-Boot and the key
+    would be fused or built in.
+  * Only the kernel and DTB are signed. The root filesystem has no
+    integrity protection (no dm-verity).
+  * The whole U-Boot environment is loaded from the writable FAT
+    partition, and `booti`, `bootz`, `bootefi`, `bootflow` and `go` stay
+    enabled in the `qemu_arm64` U-Boot. Anyone who can write that partition
+    (including root on the running system, through `fw_setenv`) can change
+    `bootcmd` and boot an unsigned kernel
+    (`results/aarch64/vboot_env_bypass.log`). Closing this needs a U-Boot
+    rebuild: `CONFIG_ENV_WRITEABLE_LIST` with only `BOOT_ORDER` and
+    `BOOT_x_LEFT` writable, those boot commands and the EFI loader disabled,
+    and no console interrupt of autoboot. See
+    [docs/verified-boot.md](docs/verified-boot.md).
   * Development keys only.
 * **Updates.**
-  * The updater is a shell tool (`elp-ota`), not RAUC or SWUpdate.
+  * RAUC is not used. `elp-ota` is a custom shell updater that follows
+    RAUC's U-Boot variable names and boot-counter scheme.
   * The U-Boot environment is a single copy (not redundant).
-  * Power loss during an update is not simulated.
-* **Two machines.** The sensor driver runs on vexpress-a9 (32-bit) because
-  aarch64 `virt` has no I2C. The aarch64 image runs the daemon in
-  heartbeat (no-sensor) mode.
-* **Not a product BSP.** There is no secure boot of the first stage, no
-  hardening, no watchdog integration and no factory provisioning.
+  * There is no watchdog. A boot that hangs without panicking is not
+    retried until someone resets the machine.
+  * Power loss during an update is not tested.
+* **CI.** `.github/workflows/ci.yml` has never run on GitHub. Its steps were
+  run locally with the same commands.
+* **Not a product BSP.** No secure boot of the first stage, no hardening and
+  no factory provisioning.
 
 ## Licences
 

@@ -48,6 +48,45 @@ describes the PL061, so Linux took a synchronous external abort reading its
 ID registers. This showed up only on the U-Boot path, because direct
 `-kernel` boots do not load firmware.
 
+## Known gaps
+
+The signature check is enforced by `bootm` only. The rest of this U-Boot is
+not locked down:
+
+* The full environment, including `bootcmd` and `elp_boot`, is imported
+  from `uboot.env` on the FAT partition. Linux can rewrite it with
+  `fw_setenv`, and so can anyone with access to the disk image.
+* The `qemu_arm64` defaults keep `booti`, `bootz`, `bootefi`, standard boot
+  (`bootflow`, extlinux and EFI boot methods) and `go`. A changed `bootcmd`
+  can use any of these to start an unsigned kernel.
+  `tests/qemu/test_aarch64_env_lockdown.py` shows this: it writes a
+  `bootcmd` that `booti`s the raw Image from the FAT partition, and the
+  kernel starts with no signature check
+  (`results/aarch64/vboot_env_bypass.log`). The test is marked
+  `xfail(strict=True)` until the fix below is built.
+* Autoboot runs with `BOOTDELAY=0`, which still allows a key press on the
+  serial console to stop it.
+* The root filesystem is not covered by any signature (no dm-verity).
+
+Fix, which needs a U-Boot rebuild (not done, so the saved images and the
+results in `results/` come from the current configuration):
+
+```
+CONFIG_ENV_WRITEABLE_LIST=y
+CONFIG_ENV_FLAGS_LIST_STATIC="BOOT_ORDER:sw,BOOT_A_LEFT:dw,BOOT_B_LEFT:dw"
+# CONFIG_CMD_BOOTI is not set
+# CONFIG_CMD_BOOTZ is not set
+# CONFIG_CMD_BOOTEFI is not set
+# CONFIG_EFI_LOADER is not set
+# CONFIG_BOOTSTD is not set
+# CONFIG_CMD_GO is not set
+CONFIG_BOOTDELAY=-2
+```
+
+After that rebuild, remove the `xfail` marker from
+`test_aarch64_env_lockdown.py`; the test then requires U-Boot to ignore the
+stored `bootcmd` and boot the signed FIT.
+
 ## Tests (`tests/qemu/test_aarch64_vboot.py`)
 
 Each test writes a modified FIT into slot A of a fresh disk copy with
