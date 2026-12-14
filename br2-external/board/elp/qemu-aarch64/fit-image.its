@@ -1,0 +1,53 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * Signed FIT image: kernel + board DTB, one configuration signed with the
+ * dev key. The root filesystem is referenced by the kernel command line that
+ * U-Boot builds per slot (root=/dev/vdaN rauc.slot=X).
+ * Paths are relative to the directory mkimage runs in (BINARIES_DIR).
+ */
+/dts-v1/;
+
+/ {
+	description = "embedded-linux-platform kernel + DTB";
+	#address-cells = <1>;
+
+	images {
+		kernel-1 {
+			description = "Linux kernel";
+			data = /incbin/("Image");
+			type = "kernel";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			load = <0x40400000>;
+			entry = <0x40400000>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+		fdt-1 {
+			description = "elp-virt board DTB";
+			data = /incbin/("elp-virt.dtb");
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+
+	configurations {
+		default = "conf-1";
+		conf-1 {
+			description = "elp QEMU virt";
+			kernel = "kernel-1";
+			fdt = "fdt-1";
+			signature-1 {
+				algo = "sha256,rsa2048";
+				key-name-hint = "elp-dev";
+				sign-images = "kernel", "fdt";
+			};
+		};
+	};
+};

@@ -1,0 +1,29 @@
+# --- control DTB: qemu_arm64 takes it from the previous boot stage
+# (OF_BOARD; U-Boot refuses OF_SEPARATE for this board). QEMU hands over
+# u-boot-control.dtb, the board DTB plus the public key added by
+# 'mkimage -K' (see post-build.sh and scripts/run_qemu.sh).
+# --- verified boot
+CONFIG_FIT=y
+CONFIG_FIT_SIGNATURE=y
+CONFIG_FIT_VERBOSE=y
+CONFIG_RSA=y
+# Unsigned legacy uImages would bypass the FIT signature policy.
+# CONFIG_LEGACY_IMAGE_FORMAT is not set
+CONFIG_SYS_BOOTM_LEN=0x8000000
+# --- environment on the FAT boot partition (shared with Linux fw_setenv)
+# CONFIG_ENV_IS_IN_FLASH is not set
+CONFIG_ENV_IS_IN_FAT=y
+CONFIG_ENV_FAT_INTERFACE="virtio"
+CONFIG_ENV_FAT_DEVICE_AND_PART="0:1"
+CONFIG_ENV_FAT_FILE="uboot.env"
+CONFIG_FAT_WRITE=y
+CONFIG_ENV_SOURCE_FILE="elp-ab"
+# --- A/B boot script
+CONFIG_CMD_EXT4=y
+CONFIG_CMD_FAT=y
+CONFIG_CMD_SETEXPR=y
+CONFIG_HUSH_PARSER=y
+CONFIG_USE_BOOTCOMMAND=y
+CONFIG_BOOTCOMMAND="run elp_boot"
+CONFIG_BOOTDELAY=0
+# CONFIG_USE_PREBOOT is not set
