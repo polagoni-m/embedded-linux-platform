@@ -1,0 +1,12 @@
+# aarch64 virt: A/B rootfs on virtio-blk, U-Boot environment on a FAT
+# partition that Linux mounts at /uboot (fw_printenv/fw_setenv).
+CONFIG_VIRTIO_BLK=y
+CONFIG_EXT4_FS=y
+CONFIG_VFAT_FS=y
+CONFIG_FAT_DEFAULT_CODEPAGE=437
+CONFIG_NLS_CODEPAGE_437=y
+CONFIG_NLS_ISO8859_1=y
+# Not needed on this board; also keeps the build smaller.
+# CONFIG_DRM is not set
+# CONFIG_SOUND is not set
+# CONFIG_WLAN is not set

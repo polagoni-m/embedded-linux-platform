@@ -1,0 +1,3 @@
+# aarch64 virt has no I2C bus (see docs/i2c-approach.md): the daemon runs in
+# heartbeat mode (status NO_SENSOR) and the health check listens on loopback.
+TELEMETRYD_ARGS="--iio-name tmp105 --no-sensor-ok --wait-sensor 0 --dest 127.0.0.1:47800 --rate 10 --kmsg"
