@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- ~/venvs/elp/bin/python
+rootdir: ~/ws/embedded-linux-platform
+plugins: typeguard-4.1.5, colcon-core-0.21.3, cov-4.1.0
+collecting ... collected 14 items
+
+tests/qemu/test_vexpress_sensor.py::test_driver_probed PASSED            [  7%]
+tests/qemu/test_vexpress_sensor.py::test_device_tree_node PASSED         [ 14%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[25000-400] PASSED [ 21%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[42500-680] PASSED [ 28%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[-10250--164] PASSED [ 35%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[0-0] PASSED [ 42%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[125000-2000] PASSED [ 50%]
+tests/qemu/test_vexpress_sensor.py::test_temperature_follows_qemu_model[-55000--880] PASSED [ 57%]
+tests/qemu/test_vexpress_sensor.py::test_resolution_attribute PASSED     [ 64%]
+tests/qemu/test_vexpress_sensor.py::test_udp_telemetry_matches_sensor PASSED [ 71%]
+tests/qemu/test_vexpress_sensor.py::test_unbind_rebind_daemon_recovers PASSED [ 78%]
+tests/qemu/test_vexpress_sensor.py::test_probe_fails_cleanly_without_device PASSED [ 85%]
+tests/qemu/test_vexpress_sensor.py::test_module_unload_reload PASSED     [ 92%]
+tests/qemu/test_vexpress_sensor.py::test_read_latency PASSED             [100%]
+
+============================= 14 passed in 33.42s ==============================

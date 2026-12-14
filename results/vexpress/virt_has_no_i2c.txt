@@ -1,0 +1,4 @@
+$ qemu-system-aarch64 -M virt -cpu cortex-a53 -nographic -nic none -device tmp105,address=0x48
+qemu-system-aarch64: -device tmp105,address=0x48: No 'i2c-bus' bus found for device 'tmp105'
+exit=1
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
