@@ -22,7 +22,7 @@
 //   56  4    reserved    0
 //   60  4    crc32       CRC-32 (IEEE) over bytes [0,60)
 //
-// Sensor mapping used by telemetryd (documented in daemon/README.md):
+// Sensor mapping used by telemetryd (also in the top-level README):
 //   x  = temperature in degC
 //   y  = duration of the sysfs read that produced the sample, in microseconds
 //   status bit 8 = sensor sample valid, bit 9 = last read failed,
