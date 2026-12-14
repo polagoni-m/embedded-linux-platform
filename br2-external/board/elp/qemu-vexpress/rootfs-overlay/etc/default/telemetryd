@@ -1,0 +1,2 @@
+# vexpress sensor target: publish to the QEMU user-network host alias.
+TELEMETRYD_ARGS="--iio-name tmp105 --dest 10.0.2.2:47800 --rate 10 --wait-sensor 5 --kmsg"

@@ -1,0 +1,33 @@
+# Sensor bring-up target: QEMU vexpress-a9 (Cortex-A9, 32-bit).
+# QEMU's aarch64 'virt' machine has no I2C controller; vexpress-a9 has the
+# Versatile SBCon I2C controller, to which QEMU's tmp105 model is attached
+# with '-device tmp105,address=0x48'. See docs/i2c-approach.md.
+BR2_arm=y
+BR2_cortex_a9=y
+BR2_ARM_ENABLE_NEON=y
+BR2_ARM_ENABLE_VFP=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
+BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
+BR2_GLOBAL_PATCH_DIR="board/qemu/patches"
+BR2_DOWNLOAD_FORCE_CHECK_HASHES=y
+BR2_TARGET_GENERIC_HOSTNAME="elp-vexpress"
+BR2_TARGET_GENERIC_ISSUE="embedded-linux-platform (QEMU vexpress-a9 sensor target)"
+BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
+BR2_SYSTEM_DHCP="eth0"
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_ELP_PATH)/board/elp/common/rootfs-overlay $(BR2_EXTERNAL_ELP_PATH)/board/elp/qemu-vexpress/rootfs-overlay"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_ELP_PATH)/board/elp/qemu-vexpress/post-image.sh"
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.7"
+BR2_LINUX_KERNEL_DEFCONFIG="vexpress"
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_ELP_PATH)/board/elp/common/linux.fragment $(BR2_EXTERNAL_ELP_PATH)/board/elp/qemu-vexpress/linux.fragment"
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_INTREE_DTS_NAME="arm/vexpress-v2p-ca9"
+BR2_LINUX_KERNEL_DTB_OVERLAY_SUPPORT=y
+BR2_PACKAGE_ELP_TMP105_IIO=y
+BR2_PACKAGE_ELP_TELEMETRYD=y
+BR2_TARGET_ROOTFS_CPIO=y
+BR2_TARGET_ROOTFS_CPIO_GZIP=y
+# BR2_TARGET_ROOTFS_TAR is not set
+BR2_PACKAGE_HOST_DTC=y

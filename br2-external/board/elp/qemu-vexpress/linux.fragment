@@ -1,0 +1,5 @@
+# vexpress-a9: Versatile SBCon (bit-banged) I2C controller + initramfs boot.
+CONFIG_I2C_ALGOBIT=y
+CONFIG_I2C_VERSATILE=y
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_RD_GZIP=y

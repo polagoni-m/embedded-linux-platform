@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * Adds a TI TMP105 at 0x48 on the vexpress motherboard's DVI I2C bus
+ * (Versatile SBCon controller at 0x10016000). QEMU instantiates the matching
+ * device model with:  -device tmp105,id=tmp0,address=0x48
+ *
+ * Applied to vexpress-v2p-ca9.dtb at image time with fdtoverlay
+ * (board/elp/qemu-vexpress/post-image.sh).
+ */
+/dts-v1/;
+/plugin/;
+
+&v2m_i2c_dvi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	board_temp: temperature-sensor@48 {
+		compatible = "ti,tmp105";
+		reg = <0x48>;
+		label = "board-temp";
+	};
+};

@@ -1,0 +1,11 @@
+# Shared by both QEMU targets.
+CONFIG_MODULES=y
+CONFIG_MODULE_UNLOAD=y
+CONFIG_PRINTK_TIME=y
+CONFIG_DYNAMIC_DEBUG=y
+CONFIG_I2C=y
+CONFIG_I2C_CHARDEV=y
+CONFIG_IIO=y
+# The in-tree hwmon lm75 driver also matches "ti,tmp105"; keep it out so
+# the out-of-tree IIO driver is the only candidate.
+# CONFIG_SENSORS_LM75 is not set

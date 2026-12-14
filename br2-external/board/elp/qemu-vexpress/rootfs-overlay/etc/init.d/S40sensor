@@ -1,0 +1,26 @@
+#!/bin/sh
+# Load the out-of-tree TMP105 IIO driver. The I2C client already exists
+# (created from the device tree by the i2c-versatile adapter); loading the
+# module binds it.
+
+case "$1" in
+start)
+	printf "Loading elp_tmp105: "
+	if modprobe elp_tmp105; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	;;
+stop)
+	modprobe -r elp_tmp105
+	;;
+restart)
+	"$0" stop
+	"$0" start
+	;;
+*)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+	;;
+esac

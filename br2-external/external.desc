@@ -1,0 +1,2 @@
+name: ELP
+desc: embedded-linux-platform BR2_EXTERNAL tree (QEMU aarch64 virt + vexpress-a9 sensor target)

@@ -1,0 +1,11 @@
+config BR2_PACKAGE_ELP_TELEMETRYD
+	bool "elp-telemetryd"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_8 # C++17
+	help
+	  Userspace daemon that reads an IIO temperature channel and
+	  publishes 64-byte UDP telemetry packets (robot-telemetry-net
+	  wire format). Also installs telemetry-probe and iio-latency.
+
+comment "elp-telemetryd needs a toolchain w/ C++, gcc >= 8"
+	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_TOOLCHAIN_GCC_AT_LEAST_8

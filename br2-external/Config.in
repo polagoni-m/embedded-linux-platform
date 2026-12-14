@@ -1,0 +1,4 @@
+menu "embedded-linux-platform packages"
+	source "$BR2_EXTERNAL_ELP_PATH/package/elp-tmp105-iio/Config.in"
+	source "$BR2_EXTERNAL_ELP_PATH/package/elp-telemetryd/Config.in"
+endmenu

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_ELP_TMP105_IIO
+	bool "elp-tmp105-iio"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Out-of-tree IIO driver for the TI TMP105 I2C temperature
+	  sensor (drivers/elp-tmp105 in this repository).
+
+comment "elp-tmp105-iio needs a Linux kernel to be built"
+	depends on !BR2_LINUX_KERNEL
