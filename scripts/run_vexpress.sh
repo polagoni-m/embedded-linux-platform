@@ -7,6 +7,7 @@
 # Images default to $ELP_VEXPRESS_IMAGES or ~/br-out/vexpress/images.
 set -euo pipefail
 IMAGES=${ELP_VEXPRESS_IMAGES:-$HOME/br-out/vexpress/images}
+[ -d "$IMAGES" ] || IMAGES=$HOME/elp-images/vexpress  # saved copy (see docs/reproduce.md)
 QMP=""
 while [ $# -gt 0 ]; do
 	case "$1" in
