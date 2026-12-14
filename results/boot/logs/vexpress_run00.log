@@ -1,0 +1,222 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 6.18.7 (mayank@MayanK) (arm-linux-gcc.br_real (Buildroot 2021.11-18033-g83947c7bb6) 14.3.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP Sun Dec 13 23:45:11 EST 2026
+[    0.000000] CPU: ARMv7 Processor [410fc090] revision 0 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+[    0.000000] OF: fdt: Machine model: V2P-CA9
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 16 MiB at 0x6f000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000060000000-0x000000006fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000060000000-0x000000006fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000060000000-0x000000006fffffff]
+[    0.000000] Reserved memory: created DMA memory pool at 0x4c000000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node vram@4c000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x4c000000..0x4c7fffff (8192 KiB) nomap non-reusable vram@4c000000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] percpu: Embedded 17 pages/cpu s38604 r8192 d22836 u69632
+[    0.000000] Kernel command line: console=ttyAMA0
+[    0.000000] printk: log_buf_len individual max cpu contribution: 4096 bytes
+[    0.000000] printk: log_buf_len total cpu_extra contributions: 12288 bytes
+[    0.000000] printk: log_buf_len min size: 16384 bytes
+[    0.000000] printk: log buffer data + meta data: 32768 + 102400 = 135168 bytes
+[    0.000000] printk: early log buf free: 14972(91%)
+[    0.000000] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] GIC CPU mask not found - kernel will fail to boot.
+[    0.000000] GIC CPU mask not found - kernel will fail to boot.
+[    0.000000] L2C: platform modifies aux control register: 0x02020000 -> 0x02420000
+[    0.000000] L2C: DT/platform modifies aux control register: 0x02020000 -> 0x02420000
+[    0.000000] L2C-310 enabling early BRESP for Cortex-A9
+[    0.000000] L2C-310 full line of zeros enabled for Cortex-A9
+[    0.000000] L2C-310 dynamic clock gating disabled, standby mode disabled
+[    0.000000] L2C-310 cache controller enabled, 8 ways, 128 kB
+[    0.000000] L2C-310: CACHE_ID 0x410000c8, AUX_CTRL 0x46420001
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000105] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.002971] clocksource: arm,sp804: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275 ns
+[    0.003546] smp_twd: clock not found -2
+[    0.007157] Console: colour dummy device 80x30
+[    0.007706] Calibrating local timer... 95.34MHz.
+[    0.063745] Calibrating delay loop... 2387.14 BogoMIPS (lpj=11935744)
+[    0.111530] CPU: Testing write buffer coherency: ok
+[    0.112494] CPU0: Spectre v2: using BPIALL workaround
+[    0.112604] pid_max: default: 32768 minimum: 301
+[    0.114584] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.114610] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.128626] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.136893] Setting up static identity map for 0x60100000 - 0x60100060
+[    0.137750] rcu: Hierarchical SRCU implementation.
+[    0.137777] rcu: 	Max phase no-delay instances is 1000.
+[    0.138603] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.141216] smp: Bringing up secondary CPUs ...
+[    0.146881] smp: Brought up 1 node, 1 CPU
+[    0.146955] SMP: Total of 1 processors activated (2387.14 BogoMIPS).
+[    0.147022] CPU: All CPU(s) started in SVC mode.
+[    0.150348] Memory: 223144K/262144K available (10240K kernel code, 800K rwdata, 2344K rodata, 1024K init, 155K bss, 20620K reserved, 16384K cma-reserved)
+[    0.155216] devtmpfs: initialized
+[    0.163877] VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 0
+[    0.185307] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.186168] posixtimers hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.186441] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.201813] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.212184] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.214403] cpuidle: using governor ladder
+[    0.214650] hw-breakpoint: debug architecture 0x4 unsupported.
+[    0.215410] Serial: AMBA PL011 UART driver
+[    0.224876] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.225089] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.225788] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.225839] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.227032] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.227078] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.229313] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.229775] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.230247] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.231317] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /clcd@10020000
+[    0.231426] /clcd@10020000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.253168] SCSI subsystem initialized
+[    0.265979] usbcore: registered new interface driver usbfs
+[    0.266225] usbcore: registered new interface driver hub
+[    0.266386] usbcore: registered new device driver usb
+[    0.271408] /clcd@10020000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.271580] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+[    0.271704] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+[    0.271797] /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /clcd@10020000
+[    0.273871] pps_core: LinuxPPS API ver. 1 registered
+[    0.273898] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.273960] PTP clock support registered
+[    0.274764] Advanced Linux Sound Architecture Driver Initialized.
+[    0.302324] clocksource: Switched to clocksource arm,sp804
+[    0.348673] NET: Registered PF_INET protocol family
+[    0.349588] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.352006] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.352070] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.352114] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.352211] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.352500] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.353836] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.354007] UDP-Lite hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.354746] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.364573] RPC: Registered named UNIX socket transport module.
+[    0.364632] RPC: Registered udp transport module.
+[    0.364640] RPC: Registered tcp transport module.
+[    0.364646] RPC: Registered tcp-with-tls transport module.
+[    0.364652] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.370636] Unpacking initramfs...
+[    0.384447] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+[    0.385982] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.393483] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    0.393894] 9p: Installing v9fs 9p2000 file system support
+[    0.394766] io scheduler mq-deadline registered
+[    0.394811] io scheduler kyber registered
+[    0.394875] io scheduler bfq registered
+[    0.422824] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.442753] sii902x 0-0060: supply iovcc not found, using dummy regulator
+[    0.443246] sii902x 0-0060: supply cvcc12 not found, using dummy regulator
+[    0.634835] simple-pm-bus bus@40000000:motherboard-bus@40000000:iofpga@7,00000000: Failed to create device link (0x180) with supplier dcc:clock-controller-2 for /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysctl@1000
+[    0.692758] simple-pm-bus bus@40000000:motherboard-bus@40000000:iofpga@7,00000000: Failed to create device link (0x180) with supplier dcc:clock-controller-2 for /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysctl@1000
+[    0.699636] physmap-flash 40000000.flash: physmap platform flash device: [mem 0x40000000-0x43ffffff]
+[    0.700845] 40000000.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[    0.701123] Intel/Sharp Extended Query Table at 0x0031
+[    0.701624] Using buffer write method
+[    0.719764] Freeing initrd memory: 2508K
+[    0.723292] physmap-flash 40000000.flash: physmap platform flash device: [mem 0x44000000-0x47ffffff]
+[    0.723600] 40000000.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[    0.723636] Intel/Sharp Extended Query Table at 0x0031
+[    0.723890] Using buffer write method
+[    0.723993] Concatenating MTD devices:
+[    0.724008] (0): "40000000.flash"
+[    0.724015] (1): "40000000.flash"
+[    0.724021] into device "40000000.flash"
+[    0.933771] physmap-flash 48000000.psram: physmap platform flash device: [mem 0x48000000-0x49ffffff]
+[    1.063085] smsc911x 4e000000.ethernet eth0: MAC Address: 52:54:00:12:34:56
+[    1.173402] isp1760 4f000000.usb: isp1760 bus width: 32, oc: digital
+[    1.173756] isp1760 4f000000.usb: NXP ISP1760 USB Host Controller
+[    1.173899] isp1760 4f000000.usb: new USB bus registered, assigned bus number 1
+[    1.174265] isp1760 4f000000.usb: Scratch test failed. 0x00000000
+[    1.174291] isp1760 4f000000.usb: can't setup: -19
+[    1.174393] isp1760 4f000000.usb: USB bus 1 deregistered
+[    1.175651] usbcore: registered new interface driver usb-storage
+[    1.187395] rtc-pl031 10017000.rtc: registered as rtc0
+[    1.188022] rtc-pl031 10017000.rtc: setting system clock to 2026-12-14T12:34:26 UTC (1797251666)
+[    1.188815] i2c_dev: i2c /dev entries driver
+[    1.194069] mmci-pl18x 10005000.mmci: Got CD GPIO
+[    1.194156] mmci-pl18x 10005000.mmci: Got WP GPIO
+[    1.197602] usbcore: registered new interface driver usbhid
+[    1.197623] usbhid: USB HID core driver
+[    1.200535] mmci-pl18x 10005000.mmci: mmc0: PL181 manf 41 rev0 at 0x10005000 irq 31,32 (pio)
+[    1.201810] hw perfevents: enabled with armv7_cortex_a9 PMU driver, 7 (8000003f) counters available
+[    1.219129] aaci-pl041 10004000.aaci: ARM AC'97 Interface PL041 rev0 at 0x10004000, irq 37
+[    1.219158] aaci-pl041 10004000.aaci: FIFO 512 entries
+[    1.220120] NET: Registered PF_PACKET protocol family
+[    1.221996] 9pnet: Installing 9P2000 support
+[    1.222783] Registering SWP/SWPB emulation handler
+[    1.245087] 10009000.serial: ttyAMA0 at MMIO 0x10009000 (irq = 38, base_baud = 0) is a PL011 rev1
+[    1.246652] printk: console [ttyAMA0] enabled
+[    1.285786] 1000a000.serial: ttyAMA1 at MMIO 0x1000a000 (irq = 39, base_baud = 0) is a PL011 rev1
+[    1.434471] 1000b000.serial: ttyAMA2 at MMIO 0x1000b000 (irq = 40, base_baud = 0) is a PL011 rev1
+[    1.438610] 1000c000.serial: ttyAMA3 at MMIO 0x1000c000 (irq = 41, base_baud = 0) is a PL011 rev1
+[    1.440881] drm-clcd-pl111 1001f000.clcd: assigned reserved memory node vram@4c000000
+[    1.440936] drm-clcd-pl111 1001f000.clcd: using device-specific reserved memory
+[    1.441220] drm-clcd-pl111 1001f000.clcd: core tile graphics present
+[    1.441231] drm-clcd-pl111 1001f000.clcd: this device will be deactivated
+[    1.441241] drm-clcd-pl111 1001f000.clcd: Versatile Express init failed - -19
+[    1.452511] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    1.473273] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+[    1.504580] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    1.522985] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+[    1.526730] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    1.549541] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+[    1.552058] clk: Disabling unused clocks
+[    1.552830] ALSA device list:
+[    1.552894]   #0: ARM AC'97 Interface PL041 rev0 at 0x10004000, irq 37
+[    1.582522] Freeing unused kernel image (initmem) memory: 1024K
+[    1.585002] Run /init as init process
+[    1.644442] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10007000.kmi/serio1/input/input1
+[    1.663554] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    1.682574] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+[    1.774216] input: AT Raw Set 2 keyboard as /devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10006000.kmi/serio0/input/input2
+[    1.814020] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    1.832627] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: [    3.086301] Generic PHY 4e000000.ethernet-ffffffff:01: attached PHY driver (mii_bus:phy_addr=4e000000.ethernet-ffffffff:01, irq=POLL)
+[    3.090330] smsc911x 4e000000.ethernet eth0: SMSC911x/921x identified at 0x949a0000, IRQ: 26
+[    3.094174] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+[    3.112887] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
+OK
+Loading elp_tmp105: [    3.853973] elp_tmp105: loading out-of-tree module taints kernel.
+[    3.856656] elp_tmp105 0-0048: supply vs not found, using dummy regulator
+[    3.865598] elp_tmp105 0-0048: TMP105 at 0x48 registered as iio:device0, 12-bit
+[    3.868844] drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+OK
+[    3.905483] drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+Starting crond: OK
+Starting telemetryd: OK
+[    4.173681] telemetryd: sensor /sys/bus/iio/devices/iio:device0 scale 62.5000 mdegC/count
+[    4.188719] telemetryd: ready (first packet sent)
+
+embedded-linux-platform (QEMU vexpress-a9 sensor target)
+elp-vexpress login: QEMU: Terminated
+
