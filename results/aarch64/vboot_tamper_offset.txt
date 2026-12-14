@@ -1,0 +1,1 @@
+flipped bit 0 of byte 6452696 of the 12914794-byte FIT (inside kernel-1 data)

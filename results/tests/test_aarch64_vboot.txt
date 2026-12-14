@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- ~/venvs/elp/bin/python
+rootdir: ~/ws/embedded-linux-platform
+plugins: typeguard-4.1.5, colcon-core-0.21.3, cov-4.1.0
+collecting ... collected 4 items
+
+tests/qemu/test_aarch64_vboot.py::test_valid_image_boots PASSED          [ 25%]
+tests/qemu/test_aarch64_vboot.py::test_tampered_kernel_rejected PASSED   [ 50%]
+tests/qemu/test_aarch64_vboot.py::test_wrong_key_rejected PASSED         [ 75%]
+tests/qemu/test_aarch64_vboot.py::test_unsigned_fit_rejected PASSED      [100%]
+
+============================== 4 passed in 28.20s ==============================

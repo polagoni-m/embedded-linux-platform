@@ -1,0 +1,329 @@
+Bloblist at 0 not found (err=-2)
+alloc space exhausted ptr 400 limit 0
+Bloblist at 0 not found (err=-2)
+
+
+U-Boot 2026.01 (Dec 14 2026 - 07:43:34 -0500)
+
+DRAM:  512 MiB
+using memory 0x5e65e000-0x5f69e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from FAT... Unable to read "uboot.env" from virtio0:1... 
+In:    serial
+Out:   serial
+Err:   serial
+No USB controllers found
+Net:   eth0: virtio-net#31
+[?25h
+Hit any key to stop autoboot:  0 
+elp: booting slot A (BOOT_ORDER=A B A_LEFT=2 B_LEFT=3)
+Saving Environment to FAT... OK
+12913652 bytes read in 14 ms (879.7 MiB/s)
+## Loading kernel (any) from FIT Image at 48000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ...  error!
+No 'signature' subnode found for '<NULL>' hash node in 'conf-1' config node
+Failed to verify required signature 'key-elp-dev'
+Bad Data Hash
+ERROR -2: can't get kernel image!
+elp: slot A did not boot (missing image or FIT verification failed), resetting
+resetting ...
+Bloblist at 0 not found (err=-2)
+alloc space exhausted ptr 400 limit 0
+Bloblist at 0 not found (err=-2)
+
+
+U-Boot 2026.01 (Dec 14 2026 - 07:43:34 -0500)
+
+DRAM:  512 MiB
+using memory 0x5e65e000-0x5f69e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from FAT... OK
+In:    serial
+Out:   serial
+Err:   serial
+No USB controllers found
+Net:   eth0: virtio-net#31
+[?25h
+Hit any key to stop autoboot:  0 
+elp: booting slot A (BOOT_ORDER=A B A_LEFT=1 B_LEFT=3)
+Saving Environment to FAT... OK
+12913652 bytes read in 10 ms (1.2 GiB/s)
+## Loading kernel (any) from FIT Image at 48000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ...  error!
+No 'signature' subnode found for '<NULL>' hash node in 'conf-1' config node
+Failed to verify required signature 'key-elp-dev'
+Bad Data Hash
+ERROR -2: can't get kernel image!
+elp: slot A did not boot (missing image or FIT verification failed), resetting
+resetting ...
+Bloblist at 0 not found (err=-2)
+alloc space exhausted ptr 400 limit 0
+Bloblist at 0 not found (err=-2)
+
+
+U-Boot 2026.01 (Dec 14 2026 - 07:43:34 -0500)
+
+DRAM:  512 MiB
+using memory 0x5e65e000-0x5f69e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from FAT... OK
+In:    serial
+Out:   serial
+Err:   serial
+No USB controllers found
+Net:   eth0: virtio-net#31
+[?25h
+Hit any key to stop autoboot:  0 
+elp: booting slot A (BOOT_ORDER=A B A_LEFT=0 B_LEFT=3)
+Saving Environment to FAT... OK
+12913652 bytes read in 11 ms (1.1 GiB/s)
+## Loading kernel (any) from FIT Image at 48000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ...  error!
+No 'signature' subnode found for '<NULL>' hash node in 'conf-1' config node
+Failed to verify required signature 'key-elp-dev'
+Bad Data Hash
+ERROR -2: can't get kernel image!
+elp: slot A did not boot (missing image or FIT verification failed), resetting
+resetting ...
+Bloblist at 0 not found (err=-2)
+alloc space exhausted ptr 400 limit 0
+Bloblist at 0 not found (err=-2)
+
+
+U-Boot 2026.01 (Dec 14 2026 - 07:43:34 -0500)
+
+DRAM:  512 MiB
+using memory 0x5e65e000-0x5f69e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from FAT... OK
+In:    serial
+Out:   serial
+Err:   serial
+No USB controllers found
+Net:   eth0: virtio-net#31
+[?25h
+Hit any key to stop autoboot:  0 
+elp: booting slot B (BOOT_ORDER=A B A_LEFT=0 B_LEFT=2)
+Saving Environment to FAT... OK
+12914794 bytes read in 9 ms (1.3 GiB/s)
+## Loading kernel (any) from FIT Image at 48000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:elp-dev+ OK
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel
+     Created:      2026-12-14  12:43:48 UTC
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x480000d8
+     Data Size:    12904960 Bytes = 12.3 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40400000
+     Entry Point:  0x40400000
+     Hash algo:    sha256
+     Hash value:   bbe8ed78d4854be8c8785ff312cef5673088432870727c93501e97d69635dae7
+   Verifying Hash Integrity ... sha256+ OK
+## Loading fdt (any) from FIT Image at 48000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:elp-dev+ OK
+   Trying 'fdt-1' fdt subimage
+     Description:  elp-virt board DTB
+     Created:      2026-12-14  12:43:48 UTC
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x48c4ebd4
+     Data Size:    7692 Bytes = 7.5 KiB
+     Architecture: AArch64
+     Hash algo:    sha256
+     Hash value:   7558d795c91e0a364e633cab914156c468eee31d6a1db4f9accfaa1f9e19fd7d
+   Verifying Hash Integrity ... sha256+ OK
+   Booting using the fdt blob at 0x48c4ebd4
+Working FDT set to 48c4ebd4
+   Loading Kernel Image to 40400000
+   Loading Device Tree to 000000005d61f000, end 000000005d623e0b ... OK
+Working FDT set to 5d61f000
+No RNG device
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.7 (mayank@MayanK) (aarch64-linux-gcc.br_real (Buildroot 2021.11-18033-g83947c7bb6) 14.3.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP Mon Dec 14 03:26:26 EST 2026
+[    0.000000] Machine model: embedded-linux-platform QEMU virt (Cortex-A53)
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000005fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000005fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000005fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 20 pages/cpu s43480 r8192 d30248 u81920
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: ARM erratum 843419
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 rootwait panic=5 root=/dev/vda3 rauc.slot=B
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x000000005f540000-0x000000005f5c0000] (0MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 131072
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000045] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.011042] Console: colour dummy device 80x25
+[    0.012786] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.012919] pid_max: default: 32768 minimum: 301
+[    0.015076] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.015101] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.035195] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.042476] rcu: Hierarchical SRCU implementation.
+[    0.042506] rcu: 	Max phase no-delay instances is 1000.
+[    0.043474] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.044781] EFI services will not be available.
+[    0.045694] smp: Bringing up secondary CPUs ...
+[    0.049551] Detected VIPT I-cache on CPU1
+[    0.050307] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.053783] smp: Brought up 1 node, 2 CPUs
+[    0.053812] SMP: Total of 2 processors activated.
+[    0.053830] CPU: All CPU(s) started at EL1
+[    0.053876] CPU features: detected: 32-bit EL0 Support
+[    0.053926] CPU features: detected: CRC32 instructions
+[    0.054031] CPU features: detected: PMUv3
+[    0.058765] alternatives: applying system-wide alternatives
+[    0.075182] Memory: 498284K/524288K available (8320K kernel code, 954K rwdata, 2048K rodata, 1152K init, 502K bss, 23968K reserved, 0K cma-reserved)
+[    0.099919] devtmpfs: initialized
+[    0.118087] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.118739] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.120493] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.120883] 29472 pages in range for non-PLT usage
+[    0.120935] 520992 pages in range for PLT usage
+[    0.122920] DMI not present or invalid.
+[    0.128472] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.132062] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.132224] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.132289] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.134335] thermal_sys: Registered thermal governor 'step_wise'
+[    0.135694] cpuidle: using governor menu
+[    0.136475] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.137143] ASID allocator initialised with 65536 entries
+[    0.137420] Serial: AMBA PL011 UART driver
+[    0.160105] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.162086] printk: console [ttyAMA0] enabled
+[    0.274330] ACPI: Interpreter disabled.
+[    0.302203] iommu: Default domain type: Translated
+[    0.302255] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.315408] SCSI subsystem initialized
+[    0.334120] pps_core: LinuxPPS API ver. 1 registered
+[    0.334178] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.334349] PTP clock support registered
+[    0.352848] vgaarb: loaded
+[    0.354634] clocksource: Switched to clocksource arch_sys_counter
+[    0.360483] pnp: PnP ACPI: disabled
+[    0.381435] NET: Registered PF_INET protocol family
+[    0.384070] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.393021] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.393164] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.393284] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.394334] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.398249] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.400416] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.400858] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.405699] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.408074] PCI: CLS 0 bytes, default 64
+[    0.415883] workingset: timestamp_bits=46 max_order=17 bucket_order=0
+[    0.418256] fuse: init (API version 7.45)
+[    0.422946] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    0.424509] io scheduler mq-deadline registered
+[    0.425015] io scheduler kyber registered
+[    0.430203] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.431916] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.433051] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.433936] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.439260] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.443763] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.446024] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.449066] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.449193] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.449235] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.449295] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.458304] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.468188] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.468356] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.468380] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.648099] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.657140] virtio_blk virtio0: [vda] 559104 512-byte logical blocks (286 MB/273 MiB)
+[    0.671385]  vda: vda1 vda2 vda3
+[    0.689181] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.691694] rtc-pl031 9010000.pl031: setting system clock to 2026-12-14T12:44:59 UTC (1797252299)
+[    0.695977] i2c_dev: i2c /dev entries driver
+[    0.703393] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    0.707406] NET: Registered PF_INET6 protocol family
+[    0.715072] Segment Routing with IPv6
+[    0.716696] In-situ OAM (IOAM) with IPv6
+[    0.717448] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.719421] NET: Registered PF_PACKET protocol family
+[    0.720683] NET: Registered PF_KEY protocol family
+[    0.723677] NET: Registered PF_VSOCK protocol family
+[    0.732170] registered taskstats version 1
+[    0.743736] clk: Disabling unused clocks
+[    0.745217] PM: genpd: Disabling unused power domains
+[    0.752692] check access for rdinit=/init failed: -2, ignoring
+[    0.788202] EXT4-fs (vda3): orphan cleanup on readonly fs
+[    0.788945] EXT4-fs (vda3): mounted filesystem 215ac4db-2852-4e40-9e24-2672014f3b8e ro with ordered data mode. Quota mode: disabled.
+[    0.792292] VFS: Mounted root (ext4 filesystem) readonly on device 254:3.
+[    0.798258] devtmpfs: mounted
+[    0.825012] Freeing unused kernel memory: 1152K
+[    0.829053] Run /sbin/init as init process
+[    0.979686] EXT4-fs (vda3): re-mounted 215ac4db-2852-4e40-9e24-2672014f3b8e r/w.
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
+OK
+Starting crond: OK
+Starting telemetryd: OK
+[    2.950086] telemetryd: ready (first packet sent)
+elp-health: slot B healthy, marked good
+
+embedded-linux-platform (QEMU aarch64 virt)
+elp-aarch64 login: root
+# dmesg -n 1; echo __RC26451__=$?
+__RC26451__=0
+# cat /proc/cmdline; echo __RC26530__=$?
+console=ttyAMA0 rootwait panic=5 root=/dev/vda3 rauc.slot=B
+__RC26530__=0
+# QEMU: Terminated
+
