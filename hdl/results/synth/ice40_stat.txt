@@ -1,0 +1,21 @@
+
+7. Printing statistics.
+
+=== fpga_spi_dsp_top ===
+
+   Number of wires:                425
+   Number of wire bits:           1502
+   Number of public wires:         425
+   Number of public wire bits:    1502
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1179
+     SB_CARRY                       62
+     SB_DFFER                      538
+     SB_DFFES                        2
+     SB_DFFR                        35
+     SB_DFFS                         5
+     SB_LUT4                       536
+     SB_MAC16                        1
+

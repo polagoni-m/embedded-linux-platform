@@ -1,0 +1,12 @@
+# iCE40 UP5K, SG48 package. Pin choice follows the iCEBreaker layout
+# (12 MHz oscillator on 35, FTDI UART on 6/9, PMOD1A for SPI). No board is
+# used; the constraints only make placement and timing realistic.
+set_io clk 35
+set_io rst_n 10
+set_io spi_sclk 4
+set_io spi_cs_n 2
+set_io spi_mosi 47
+set_io spi_miso 45
+set_io uart_rx 6
+set_io uart_tx 9
+set_io led_fir_valid 11

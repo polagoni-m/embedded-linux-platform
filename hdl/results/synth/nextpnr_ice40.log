@@ -1,0 +1,498 @@
+Info: constrained 'clk' to bel 'X12/Y31/io1'
+Info: constrained 'rst_n' to bel 'X16/Y0/io0'
+Info: constrained 'spi_sclk' to bel 'X9/Y0/io0'
+Info: constrained 'spi_cs_n' to bel 'X8/Y0/io0'
+Info: constrained 'spi_mosi' to bel 'X6/Y0/io0'
+Info: constrained 'spi_miso' to bel 'X7/Y0/io1'
+Info: constrained 'uart_rx' to bel 'X13/Y0/io1'
+Info: constrained 'uart_tx' to bel 'X15/Y0/io0'
+Info: constrained 'led_fir_valid' to bel 'X17/Y0/io0'
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      364 LCs used as LUT4 only
+Info:      172 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:      408 LCs used as DFF only
+Info: Packing carries..
+Info:        0 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 580)
+Info: promoting rst_n_SB_LUT4_I3_O [reset] (fanout 580)
+Info: promoting u_fir.idx_SB_DFFER_Q_E_SB_LUT4_O_I2_SB_LUT4_I2_O [cen] (fanout 256)
+Info: promoting rx_valid_SB_LUT4_I0_O_SB_LUT4_O_I3_SB_LUT4_O_I3[1] [cen] (fanout 36)
+Info: promoting u_fir.f_valid [cen] (fanout 32)
+Info: promoting rx_valid_SB_LUT4_I0_O_SB_LUT4_O_I3_SB_LUT4_O_I3[0] [cen] (fanout 29)
+Info: promoting $PACKER_GND_NET (fanout 1)
+Info: Constraining chains...
+Info:        8 LCs used to legalise carry chains.
+Info: Checksum: 0x8d31e0fd
+
+Info: Annotating ports with timing budgets for target frequency 48.00 MHz
+Info: Checksum: 0xfddc42be
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:   954/ 5280    18%
+Info: 	        ICESTORM_RAM:     0/   30     0%
+Info: 	               SB_IO:     9/   96     9%
+Info: 	               SB_GB:     7/    8    87%
+Info: 	        ICESTORM_PLL:     0/    1     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+Info: 	        ICESTORM_DSP:     1/    8    12%
+Info: 	      ICESTORM_HFOSC:     0/    1     0%
+Info: 	      ICESTORM_LFOSC:     0/    1     0%
+Info: 	              SB_I2C:     0/    2     0%
+Info: 	              SB_SPI:     0/    2     0%
+Info: 	              IO_I3C:     0/    2     0%
+Info: 	         SB_LEDDA_IP:     0/    1     0%
+Info: 	         SB_RGBA_DRV:     0/    1     0%
+Info: 	      ICESTORM_SPRAM:     0/    4     0%
+
+Info: Placed 9 cells based on constraints.
+Info: Creating initial analytic placement for 892 cells, random placement wirelen = 22934.
+Info:     at initial placer iter 0, wirelen = 195
+Info:     at initial placer iter 1, wirelen = 181
+Info:     at initial placer iter 2, wirelen = 181
+Info:     at initial placer iter 3, wirelen = 181
+Info: Running main analytical placer, max placement attempts per cell = 117855.
+Info:     at iteration #1, type ALL: wirelen solved = 181, spread = 4171, legal = 5461; time = 0.01s
+Info:     at iteration #2, type ALL: wirelen solved = 182, spread = 3436, legal = 4513; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 375, spread = 3545, legal = 4363; time = 0.01s
+Info:     at iteration #4, type ALL: wirelen solved = 425, spread = 3274, legal = 4770; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 717, spread = 3088, legal = 4600; time = 0.01s
+Info:     at iteration #6, type ALL: wirelen solved = 879, spread = 3063, legal = 4323; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 983, spread = 3252, legal = 4377; time = 0.01s
+Info:     at iteration #8, type ALL: wirelen solved = 1112, spread = 3001, legal = 4628; time = 0.01s
+Info:     at iteration #9, type ALL: wirelen solved = 1204, spread = 2885, legal = 3927; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 1351, spread = 2569, legal = 4796; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 1271, spread = 2674, legal = 3985; time = 0.01s
+Info:     at iteration #12, type ALL: wirelen solved = 1363, spread = 2533, legal = 4834; time = 0.01s
+Info:     at iteration #13, type ALL: wirelen solved = 1447, spread = 2490, legal = 3991; time = 0.01s
+Info:     at iteration #14, type ALL: wirelen solved = 1488, spread = 2412, legal = 3900; time = 0.01s
+Info:     at iteration #15, type ALL: wirelen solved = 1470, spread = 2413, legal = 4430; time = 0.01s
+Info:     at iteration #16, type ALL: wirelen solved = 1477, spread = 2391, legal = 4137; time = 0.01s
+Info:     at iteration #17, type ALL: wirelen solved = 1511, spread = 2420, legal = 4202; time = 0.01s
+Info:     at iteration #18, type ALL: wirelen solved = 1596, spread = 2393, legal = 3798; time = 0.01s
+Info:     at iteration #19, type ALL: wirelen solved = 1576, spread = 2408, legal = 3669; time = 0.01s
+Info:     at iteration #20, type ALL: wirelen solved = 1575, spread = 2605, legal = 4728; time = 0.01s
+Info:     at iteration #21, type ALL: wirelen solved = 1642, spread = 2563, legal = 3567; time = 0.01s
+Info:     at iteration #22, type ALL: wirelen solved = 1710, spread = 2545, legal = 3963; time = 0.01s
+Info:     at iteration #23, type ALL: wirelen solved = 1711, spread = 2555, legal = 4029; time = 0.01s
+Info:     at iteration #24, type ALL: wirelen solved = 1737, spread = 2542, legal = 3869; time = 0.01s
+Info:     at iteration #25, type ALL: wirelen solved = 1738, spread = 2855, legal = 3985; time = 0.01s
+Info:     at iteration #26, type ALL: wirelen solved = 1987, spread = 2775, legal = 4311; time = 0.01s
+Info: HeAP Placer Time: 0.32s
+Info:   of which solving equations: 0.15s
+Info:   of which spreading cells: 0.03s
+Info:   of which strict legalisation: 0.07s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 181, wirelen = 3567
+Info:   at iteration #5: temp = 0.000000, timing cost = 214, wirelen = 3134
+Info:   at iteration #10: temp = 0.000000, timing cost = 233, wirelen = 2925
+Info:   at iteration #15: temp = 0.000000, timing cost = 227, wirelen = 2830
+Info:   at iteration #20: temp = 0.000000, timing cost = 226, wirelen = 2740
+Info:   at iteration #25: temp = 0.000000, timing cost = 226, wirelen = 2726
+Info:   at iteration #29: temp = 0.000000, timing cost = 224, wirelen = 2718 
+Info: SA placement time 0.48s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 40.52 MHz (FAIL at 48.00 MHz)
+
+Info: Clock '$PACKER_GND_NET_$glb_clk' has no interior paths
+
+Info: Max delay posedge $PACKER_GND_NET_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk   : 5.03 ns
+Info: Max delay <async>                          -> posedge clk$SB_IO_IN_$glb_clk   : 12.62 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk    -> posedge $PACKER_GND_NET_$glb_clk: 5.84 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk    -> <async>                         : 7.66 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 8 endpoint(s)
+Info:          + represents [1,8) endpoint(s)
+Info: [ -3848,  -2768) |********************+
+Info: [ -2768,  -1688) |*********+
+Info: [ -1688,   -608) |*+
+Info: [  -608,    472) | 
+Info: [   472,   1552) |+
+Info: [  1552,   2632) |*+
+Info: [  2632,   3712) |**+
+Info: [  3712,   4792) |****** 
+Info: [  4792,   5872) |*************+
+Info: [  5872,   6952) |*********+
+Info: [  6952,   8032) |****+
+Info: [  8032,   9112) |****************+
+Info: [  9112,  10192) |********************************************+
+Info: [ 10192,  11272) |*******************+
+Info: [ 11272,  12352) |**+
+Info: [ 12352,  13432) |*** 
+Info: [ 13432,  14512) |*******+
+Info: [ 14512,  15592) |**************************+
+Info: [ 15592,  16672) |************************************************************ 
+Info: [ 16672,  17752) |****+
+Info: Checksum: 0xf90bfea0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 2708 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       80        889 |   80   889 |      1811|       0.13       0.13|
+Info:       2000 |      326       1638 |  246   749 |      1084|       0.07       0.20|
+Info:       3000 |      694       2248 |  368   610 |       515|       0.08       0.29|
+Info:       3548 |      717       2774 |   23   526 |         0|       0.12       0.41|
+Info: Routing complete.
+Info: Router1 time 0.41s
+Info: Checksum: 0xd3022d64
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  1.4  1.4  Source u_fir.prod_SB_DFFER_Q_30_DFFLC.O
+Info:  3.6  5.0    Net u_fir.prod[1] budget 18.261999 ns (1,6) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_33_D_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:29.27-29.31
+Info:  0.7  5.7  Source u_fir.acc_SB_DFFER_Q_33_D_SB_LUT4_O_LC.COUT
+Info:  0.0  5.7    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[2] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_32_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  5.9  Source u_fir.acc_SB_DFFER_Q_32_D_SB_LUT4_O_LC.COUT
+Info:  0.0  5.9    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[3] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_31_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  6.2  Source u_fir.acc_SB_DFFER_Q_31_D_SB_LUT4_O_LC.COUT
+Info:  0.0  6.2    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[4] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_30_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  6.5  Source u_fir.acc_SB_DFFER_Q_30_D_SB_LUT4_O_LC.COUT
+Info:  0.0  6.5    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[5] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_29_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  6.8  Source u_fir.acc_SB_DFFER_Q_29_D_SB_LUT4_O_LC.COUT
+Info:  0.0  6.8    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[6] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_28_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  7.1  Source u_fir.acc_SB_DFFER_Q_28_D_SB_LUT4_O_LC.COUT
+Info:  0.0  7.1    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[7] budget 0.000000 ns (5,1) -> (5,1)
+Info:                Sink u_fir.acc_SB_DFFER_Q_27_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  7.3  Source u_fir.acc_SB_DFFER_Q_27_D_SB_LUT4_O_LC.COUT
+Info:  0.6  7.9    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[8] budget 0.560000 ns (5,1) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_26_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  8.2  Source u_fir.acc_SB_DFFER_Q_26_D_SB_LUT4_O_LC.COUT
+Info:  0.0  8.2    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[9] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_25_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  8.4  Source u_fir.acc_SB_DFFER_Q_25_D_SB_LUT4_O_LC.COUT
+Info:  0.0  8.4    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[10] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_24_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  8.7  Source u_fir.acc_SB_DFFER_Q_24_D_SB_LUT4_O_LC.COUT
+Info:  0.0  8.7    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[11] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_23_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  9.0  Source u_fir.acc_SB_DFFER_Q_23_D_SB_LUT4_O_LC.COUT
+Info:  0.0  9.0    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[12] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_22_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  9.3  Source u_fir.acc_SB_DFFER_Q_22_D_SB_LUT4_O_LC.COUT
+Info:  0.0  9.3    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[13] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFER_Q_21_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  9.6  Source u_fir.acc_SB_DFFER_Q_21_D_SB_LUT4_O_LC.COUT
+Info:  0.0  9.6    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[14] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  9.8  Source u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_LC.COUT
+Info:  0.0  9.8    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[15] budget 0.000000 ns (5,2) -> (5,2)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_20_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 10.1  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_20_LC.COUT
+Info:  0.6 10.7    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[16] budget 0.560000 ns (5,2) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_19_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 10.9  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_19_LC.COUT
+Info:  0.0 10.9    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[17] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_18_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 11.2  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_18_LC.COUT
+Info:  0.0 11.2    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[18] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_17_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 11.5  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_17_LC.COUT
+Info:  0.0 11.5    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[19] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_16_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 11.8  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_16_LC.COUT
+Info:  0.0 11.8    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[20] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_15_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 12.1  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_15_LC.COUT
+Info:  0.0 12.1    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[21] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_14_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 12.3  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_14_LC.COUT
+Info:  0.0 12.3    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[22] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_13_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 12.6  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_13_LC.COUT
+Info:  0.0 12.6    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[23] budget 0.000000 ns (5,3) -> (5,3)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_12_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 12.9  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_12_LC.COUT
+Info:  0.6 13.4    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[24] budget 0.560000 ns (5,3) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_11_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 13.7  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_11_LC.COUT
+Info:  0.0 13.7    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[25] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_10_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 14.0  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_10_LC.COUT
+Info:  0.0 14.0    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[26] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_9_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 14.3  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_9_LC.COUT
+Info:  0.0 14.3    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[27] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_8_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 14.6  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_8_LC.COUT
+Info:  0.0 14.6    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[28] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_7_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 14.8  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_7_LC.COUT
+Info:  0.0 14.8    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[29] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_6_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 15.1  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_6_LC.COUT
+Info:  0.0 15.1    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[30] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_5_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 15.4  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_5_LC.COUT
+Info:  0.0 15.4    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[31] budget 0.000000 ns (5,4) -> (5,4)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_4_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 15.7  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_4_LC.COUT
+Info:  0.6 16.2    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[32] budget 0.560000 ns (5,4) -> (5,5)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_3_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 16.5  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_3_LC.COUT
+Info:  0.0 16.5    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[33] budget 0.000000 ns (5,5) -> (5,5)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_2_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 16.8  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_2_LC.COUT
+Info:  0.0 16.8    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[34] budget 0.000000 ns (5,5) -> (5,5)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 17.1  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_1_LC.COUT
+Info:  0.7 17.7    Net u_fir.acc_SB_DFFES_Q_D_SB_LUT4_O_I3[35] budget 0.660000 ns (5,5) -> (5,5)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.9 18.6  Source u_fir.acc_fin_SB_DFFER_Q_D_SB_LUT4_O_LC.O
+Info:  1.8 20.4    Net u_fir.acc_fin_SB_DFFER_Q_D[35] budget 3.604000 ns (5,5) -> (4,5)
+Info:                Sink u_fir.acc_fin_SB_DFFER_Q_DFFLC.I0
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86.24-86.41
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  1.2 21.6  Setup u_fir.acc_fin_SB_DFFER_Q_DFFLC.I0
+Info: 13.3 ns logic, 8.2 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $PACKER_GND_NET_$glb_clk' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.1  0.1  Source u_fir.coef_q_SB_MAC16_B_DSP.O_22
+Info:  4.0  4.1    Net u_fir.coef_q_SB_MAC16_B_O[22] budget 19.499001 ns (0,5) -> (9,5)
+Info:                Sink u_fir.prod_SB_DFFER_Q_9_DFFLC.I0
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:81.28-81.42
+Info:                  /usr/bin/../share/yosys/mul2dsp.v:65.23-65.24
+Info:  1.2  5.4  Setup u_fir.prod_SB_DFFER_Q_9_DFFLC.I0
+Info: 1.3 ns logic, 4.0 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source rst_n$sb_io.D_IN_0
+Info:  3.2  3.2    Net rst_n$SB_IO_IN budget 6.090000 ns (16,0) -> (14,1)
+Info:                Sink rst_n_SB_LUT4_I3_LC.I3
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:63.42-65.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:7.24-7.29
+Info:  0.9  4.0  Source rst_n_SB_LUT4_I3_LC.O
+Info:  1.1  5.1    Net rst_n_SB_LUT4_I3_O budget 6.090000 ns (14,1) -> (13,0)
+Info:                Sink $gbuf_rst_n_SB_LUT4_I3_O_$glb_sr.USER_SIGNAL_TO_GLOBAL_BUFFER
+Info:  1.6  6.7  Source $gbuf_rst_n_SB_LUT4_I3_O_$glb_sr.GLOBAL_BUFFER_OUTPUT
+Info:  0.6  7.3    Net rst_n_SB_LUT4_I3_O_$glb_sr budget 6.090000 ns (13,0) -> (2,8)
+Info:                Sink ctrl_SB_DFFER_Q_DFFLC.SR
+Info:  0.1  7.4  Setup ctrl_SB_DFFER_Q_DFFLC.SR
+Info: 2.6 ns logic, 4.9 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> 'posedge $PACKER_GND_NET_$glb_clk':
+Info: curr total
+Info:  1.4  1.4  Source u_fir.tap_q_SB_DFFER_Q_D_SB_LUT4_O_6_LC.O
+Info:  4.6  6.0    Net u_fir.tap_q[9] budget 19.343000 ns (13,3) -> (0,5)
+Info:                Sink u_fir.coef_q_SB_MAC16_B_DSP.A_9
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:28.27-28.32
+Info:  0.1  6.1  Setup u_fir.coef_q_SB_MAC16_B_DSP.A_9
+Info: 1.5 ns logic, 4.6 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  1.4  1.4  Source u_spi.cs_q_SB_DFFS_Q_DFFLC.O
+Info:  1.8  3.2    Net u_spi.bit_cnt_SB_DFFER_Q_E_SB_LUT4_O_I2[1] budget 9.119000 ns (3,1) -> (2,2)
+Info:                Sink spi_miso_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  1.2  4.4  Source spi_miso_SB_LUT4_O_LC.O
+Info:  3.6  8.0    Net spi_miso$SB_IO_OUT budget 9.119000 ns (2,2) -> (7,0)
+Info:                Sink spi_miso$sb_io.D_OUT_0
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:45.13-49.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:20.24-20.28
+Info: 2.6 ns logic, 5.4 ns routing
+
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 46.31 MHz (FAIL at 48.00 MHz)
+
+Info: Clock '$PACKER_GND_NET_$glb_clk' has no interior paths
+
+Info: Max delay posedge $PACKER_GND_NET_$glb_clk -> posedge clk$SB_IO_IN_$glb_clk   : 5.37 ns
+Info: Max delay <async>                          -> posedge clk$SB_IO_IN_$glb_clk   : 7.45 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk    -> posedge $PACKER_GND_NET_$glb_clk: 6.07 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk    -> <async>                         : 7.96 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 10 endpoint(s)
+Info:          + represents [1,10) endpoint(s)
+Info: [  -761,    132) |+
+Info: [   132,   1025) |************************+
+Info: [  1025,   1918) |*+
+Info: [  1918,   2811) |+
+Info: [  2811,   3704) |*+
+Info: [  3704,   4597) |**+
+Info: [  4597,   5490) |*****+
+Info: [  5490,   6383) |******+
+Info: [  6383,   7276) |**+
+Info: [  7276,   8169) |**+
+Info: [  8169,   9062) |+
+Info: [  9062,   9955) |****+
+Info: [  9955,  10848) |*****+
+Info: [ 10848,  11741) |***+
+Info: [ 11741,  12634) |**+
+Info: [ 12634,  13527) |************************************************************ 
+Info: [ 13527,  14420) |***+
+Info: [ 14420,  15313) |*************+
+Info: [ 15313,  16206) |*************+
+Info: [ 16206,  17099) |*********************************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

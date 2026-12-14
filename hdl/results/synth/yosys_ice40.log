@@ -1,0 +1,1951 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv -I/home/mayank/ws/embedded-linux-platform/hdl/rtl /home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv; synth_ice40 -dsp -top fpga_spi_dsp_top -json /home/mayank/ws/embedded-linux-platform/hdl/build/synth/ice40.json; tee -o /home/mayank/ws/embedded-linux-platform/hdl/results/synth/ice40_stat.txt stat' --
+
+1. Executing Verilog-2005 frontend: /home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv
+Parsing SystemVerilog input from `/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv' to AST representation.
+Generating RTLIL representation for module `\spi_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv
+Parsing SystemVerilog input from `/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv
+Parsing SystemVerilog input from `/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv
+Parsing SystemVerilog input from `/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv' to AST representation.
+Generating RTLIL representation for module `\fir16'.
+Warning: Replacing memory \taps with list of registers. See /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:40
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv
+Parsing SystemVerilog input from `/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv' to AST representation.
+Generating RTLIL representation for module `\fpga_spi_dsp_top'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH_ICE40 pass.
+
+6.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+6.2. Executing HIERARCHY pass (managing design hierarchy).
+
+6.2.1. Analyzing design hierarchy..
+Top module:  \fpga_spi_dsp_top
+Used module:     \fir16
+Used module:     \uart_rx
+Used module:     \uart_tx
+Used module:     \spi_slave
+Parameter \CLKS_PER_BIT = 104
+
+6.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLKS_PER_BIT = 104
+Generating RTLIL representation for module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000'.
+Parameter \CLKS_PER_BIT = 104
+
+6.2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \CLKS_PER_BIT = 104
+Generating RTLIL representation for module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000'.
+
+6.2.4. Analyzing design hierarchy..
+Top module:  \fpga_spi_dsp_top
+Used module:     \fir16
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     \spi_slave
+
+6.2.5. Analyzing design hierarchy..
+Top module:  \fpga_spi_dsp_top
+Used module:     \fir16
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     \spi_slave
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removed 2 unused modules.
+
+6.3. Executing PROC pass (convert processes to netlists).
+
+6.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359 in module SB_DFFNES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$352 in module SB_DFFNESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348 in module SB_DFFNER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$341 in module SB_DFFNESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$338 in module SB_DFFNS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$335 in module SB_DFFNSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$332 in module SB_DFFNR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$329 in module SB_DFFNSR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321 in module SB_DFFES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$314 in module SB_DFFESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310 in module SB_DFFER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$303 in module SB_DFFESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$300 in module SB_DFFS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$297 in module SB_DFFSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$294 in module SB_DFFR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$291 in module SB_DFFSR.
+Marked 1 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:0$117 in module fpga_spi_dsp_top.
+Marked 2 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113 in module fpga_spi_dsp_top.
+Removed 2 dead cases from process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69 in module fir16.
+Marked 8 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69 in module fir16.
+Marked 2 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61 in module fir16.
+Marked 5 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Removed 1 dead cases from process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 6 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 1 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:26$499 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 5 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9 in module spi_slave.
+Marked 1 switch rules as full_case in process $proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1 in module spi_slave.
+Removed a total of 3 dead cases.
+
+6.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 24 redundant assignments.
+Promoted 31 assignments to connections.
+
+6.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$362'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$358'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$351'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$347'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$340'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$337'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$334'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$331'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$328'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$326'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$324'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$320'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$313'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$309'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$302'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$299'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$296'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$293'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$290'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+  Set init value: \Q = 1'0
+
+6.3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \S in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359'.
+Found async reset \R in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348'.
+Found async reset \S in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$338'.
+Found async reset \R in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$332'.
+Found async reset \S in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321'.
+Found async reset \R in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310'.
+Found async reset \S in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$300'.
+Found async reset \R in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$294'.
+Found async reset \rst_n in `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+Found async reset \rst_n in `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+Found async reset \rst_n in `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+Found async reset \rst_n in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:26$499'.
+Found async reset \rst_n in `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+Found async reset \rst_n in `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+
+6.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~65 debug messages>
+
+6.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$362'.
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$358'.
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$352'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$351'.
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$347'.
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$341'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$340'.
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$338'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$337'.
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$335'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$334'.
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$332'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$331'.
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$329'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$328'.
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$327'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$326'.
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$325'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$324'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$320'.
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$314'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$313'.
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$309'.
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$303'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$302'.
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$300'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$299'.
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$297'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$296'.
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$294'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$293'.
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$291'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$290'.
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$289'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$287'.
+Creating decoders for process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:0$117'.
+     1/1: $1\bus_rdata[7:0]
+Creating decoders for process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+     1/12: $0\fir_out[15:0]
+     2/12: $0\fir_out_valid[0:0]
+     3/12: $0\fir_dropped[0:0]
+     4/12: $0\tx_dropped[0:0]
+     5/12: $0\rx_frame_err[0:0]
+     6/12: $0\rx_overrun[0:0]
+     7/12: $0\rx_valid[0:0]
+     8/12: $0\fir_count[7:0]
+     9/12: $0\fir_in_lo[7:0]
+    10/12: $0\ctrl[7:0]
+    11/12: $0\scratch[7:0]
+    12/12: $0\rx_byte[7:0]
+Creating decoders for process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+     1/30: $4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104
+     2/30: $3\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$103
+     3/30: $2\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$97
+     4/30: $2\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.a[35:0]$98
+     5/30: $3\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.$result[15:0]$90
+     6/30: $3$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_DATA[15:0]$89
+     7/30: $2\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.$result[15:0]$85
+     8/30: $2\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.idx[3:0]$86
+     9/30: $2$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_DATA[15:0]$88
+    10/30: $2$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_ADDR[3:0]$87
+    11/30: $1\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.a[35:0]$80
+    12/30: $1\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$79
+    13/30: $0\fin_valid[0:0]
+    14/30: $0\last_mac[0:0]
+    15/30: $0\mac_valid[0:0]
+    16/30: $1$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_DATA[15:0]$82
+    17/30: $1$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_ADDR[3:0]$81
+    18/30: $1\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.idx[3:0]$78
+    19/30: $1\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.$result[15:0]$77
+    20/30: $0\f_last[0:0]
+    21/30: $0\f_valid[0:0]
+    22/30: $0\out_valid[0:0]
+    23/30: $0\acc_fin[35:0]
+    24/30: $0\acc[35:0]
+    25/30: $0\prod[31:0]
+    26/30: $0\coef_q[15:0]
+    27/30: $0\tap_q[15:0]
+    28/30: $0\idx[3:0]
+    29/30: $0\out_sample[15:0]
+    30/30: $0\busy[0:0]
+Creating decoders for process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+     1/19: $2$fordecl_block$47.i[31:0]$68
+     2/19: $1$fordecl_block$47.i[31:0]$66
+     3/19: $1$fordecl_block$45.i[31:0]$65
+     4/19: $0\taps[15][15:0]
+     5/19: $0\taps[14][15:0]
+     6/19: $0\taps[13][15:0]
+     7/19: $0\taps[12][15:0]
+     8/19: $0\taps[11][15:0]
+     9/19: $0\taps[10][15:0]
+    10/19: $0\taps[9][15:0]
+    11/19: $0\taps[8][15:0]
+    12/19: $0\taps[7][15:0]
+    13/19: $0\taps[6][15:0]
+    14/19: $0\taps[5][15:0]
+    15/19: $0\taps[4][15:0]
+    16/19: $0\taps[3][15:0]
+    17/19: $0\taps[2][15:0]
+    18/19: $0\taps[1][15:0]
+    19/19: $0\taps[0][15:0]
+Creating decoders for process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+     1/5: $0\shreg[7:0]
+     2/5: $0\bit_idx[3:0]
+     3/5: $0\clk_cnt[6:0]
+     4/5: $0\busy[0:0]
+     5/5: $0\tx[0:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+     1/7: $0\clk_cnt[6:0]
+     2/7: $0\frame_err[0:0]
+     3/7: $0\valid[0:0]
+     4/7: $0\shreg[7:0]
+     5/7: $0\bit_idx[2:0]
+     6/7: $0\data[7:0]
+     7/7: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:26$499'.
+     1/1: $0\sync[1:0]
+Creating decoders for process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+     1/13: $0\re_d[0:0]
+     2/13: $0\bus_re[0:0]
+     3/13: $0\bus_we[0:0]
+     4/13: $0\addr[6:0]
+     5/13: $0\is_read[0:0]
+     6/13: $0\load_pending[0:0]
+     7/13: $0\rd_buf[7:0]
+     8/13: $0\tx_shift[7:0]
+     9/13: $0\rx_shift[6:0]
+    10/13: $0\bit_cnt[2:0]
+    11/13: $0\state[1:0]
+    12/13: $0\bus_wdata[7:0]
+    13/13: $0\bus_addr[6:0]
+Creating decoders for process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+     1/3: $0\mosi_q[1:0]
+     2/3: $0\cs_q[1:0]
+     3/3: $0\sclk_q[2:0]
+
+6.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fpga_spi_dsp_top.\bus_rdata' from process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:0$117'.
+
+6.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SB_DFFNES.\Q' using process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359'.
+  created $adff cell `$procdff$1088' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESS.\Q' using process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$352'.
+  created $dff cell `$procdff$1089' with negative edge clock.
+Creating register for signal `\SB_DFFNER.\Q' using process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348'.
+  created $adff cell `$procdff$1090' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESR.\Q' using process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$341'.
+  created $dff cell `$procdff$1091' with negative edge clock.
+Creating register for signal `\SB_DFFNS.\Q' using process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$338'.
+  created $adff cell `$procdff$1092' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSS.\Q' using process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$335'.
+  created $dff cell `$procdff$1093' with negative edge clock.
+Creating register for signal `\SB_DFFNR.\Q' using process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$332'.
+  created $adff cell `$procdff$1094' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSR.\Q' using process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$329'.
+  created $dff cell `$procdff$1095' with negative edge clock.
+Creating register for signal `\SB_DFFNE.\Q' using process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$327'.
+  created $dff cell `$procdff$1096' with negative edge clock.
+Creating register for signal `\SB_DFFN.\Q' using process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$325'.
+  created $dff cell `$procdff$1097' with negative edge clock.
+Creating register for signal `\SB_DFFES.\Q' using process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321'.
+  created $adff cell `$procdff$1098' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESS.\Q' using process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$314'.
+  created $dff cell `$procdff$1099' with positive edge clock.
+Creating register for signal `\SB_DFFER.\Q' using process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310'.
+  created $adff cell `$procdff$1100' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESR.\Q' using process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$303'.
+  created $dff cell `$procdff$1101' with positive edge clock.
+Creating register for signal `\SB_DFFS.\Q' using process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$300'.
+  created $adff cell `$procdff$1102' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSS.\Q' using process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$297'.
+  created $dff cell `$procdff$1103' with positive edge clock.
+Creating register for signal `\SB_DFFR.\Q' using process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$294'.
+  created $adff cell `$procdff$1104' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSR.\Q' using process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$291'.
+  created $dff cell `$procdff$1105' with positive edge clock.
+Creating register for signal `\SB_DFFE.\Q' using process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$289'.
+  created $dff cell `$procdff$1106' with positive edge clock.
+Creating register for signal `\SB_DFF.\Q' using process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$287'.
+  created $dff cell `$procdff$1107' with positive edge clock.
+Creating register for signal `\fpga_spi_dsp_top.\rx_byte' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1108' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\scratch' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1109' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\ctrl' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1110' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\fir_in_lo' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1111' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\fir_count' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1112' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\rx_valid' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1113' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\rx_overrun' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1114' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\rx_frame_err' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1115' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\tx_dropped' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1116' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\fir_dropped' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1117' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\fir_out_valid' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1118' with positive edge clock and negative level reset.
+Creating register for signal `\fpga_spi_dsp_top.\fir_out' using process `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+  created $adff cell `$procdff$1119' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\busy' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1120' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\out_valid' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1121' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\out_sample' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1122' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\idx' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1123' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\f_valid' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1124' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\f_last' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1125' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\mac_valid' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1126' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\last_mac' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1127' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\tap_q' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1128' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\coef_q' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1129' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\prod' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1130' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\acc' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1131' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\acc_fin' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1132' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\fin_valid' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1133' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.$result' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1134' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.idx' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1135' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1136' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.a' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1137' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_ADDR' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1138' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_DATA' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+  created $adff cell `$procdff$1139' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.$fordecl_block$45.i' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1140' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.$fordecl_block$47.i' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $dff cell `$procdff$1143' with positive edge clock.
+Creating register for signal `\fir16.\taps[0]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1144' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[1]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1145' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[2]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1146' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[3]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1147' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[4]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1148' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[5]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1149' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[6]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1150' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[7]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1151' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[8]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1152' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[9]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1153' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[10]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1154' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[11]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1155' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[12]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1156' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[13]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1157' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[14]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1158' with positive edge clock and negative level reset.
+Creating register for signal `\fir16.\taps[15]' using process `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+  created $adff cell `$procdff$1159' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\tx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+  created $adff cell `$procdff$1160' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\busy' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+  created $adff cell `$procdff$1161' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\clk_cnt' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+  created $adff cell `$procdff$1162' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\bit_idx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+  created $adff cell `$procdff$1163' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\shreg' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+  created $adff cell `$procdff$1164' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\state' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1165' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\data' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1166' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\clk_cnt' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1167' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\bit_idx' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1168' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\shreg' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1169' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\valid' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1170' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\frame_err' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+  created $adff cell `$procdff$1171' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.\sync' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:26$499'.
+  created $adff cell `$procdff$1172' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\bus_we' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1173' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\bus_re' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1174' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\bus_addr' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1175' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\bus_wdata' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1176' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\state' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1177' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\bit_cnt' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1178' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\rx_shift' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1179' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\tx_shift' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1180' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\rd_buf' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1181' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\load_pending' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1182' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\is_read' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1183' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\addr' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1184' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\re_d' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+  created $adff cell `$procdff$1185' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\sclk_q' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+  created $adff cell `$procdff$1186' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\cs_q' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+  created $adff cell `$procdff$1187' with positive edge clock and negative level reset.
+Creating register for signal `\spi_slave.\mosi_q' using process `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+  created $adff cell `$procdff$1188' with positive edge clock and negative level reset.
+
+6.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$362'.
+Found and cleaned up 1 empty switch in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359'.
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$359'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$358'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$352'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$352'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$351'.
+Found and cleaned up 1 empty switch in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$348'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$347'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$341'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$341'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$340'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$338'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$337'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$335'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$335'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$334'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$332'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$331'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$329'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$329'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$328'.
+Found and cleaned up 1 empty switch in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$327'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$327'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$326'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$325'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$324'.
+Found and cleaned up 1 empty switch in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$321'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$320'.
+Found and cleaned up 2 empty switches in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$314'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$314'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$313'.
+Found and cleaned up 1 empty switch in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$310'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$309'.
+Found and cleaned up 2 empty switches in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$303'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$303'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$302'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$300'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$299'.
+Found and cleaned up 1 empty switch in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$297'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$297'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$296'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$294'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$293'.
+Found and cleaned up 1 empty switch in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$291'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$291'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$290'.
+Found and cleaned up 1 empty switch in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$289'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$289'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$287'.
+Found and cleaned up 1 empty switch in `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:0$117'.
+Removing empty process `fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:0$117'.
+Found and cleaned up 13 empty switches in `\fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+Removing empty process `fpga_spi_dsp_top.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:81$113'.
+Found and cleaned up 11 empty switches in `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+Removing empty process `fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:48$69'.
+Found and cleaned up 1 empty switch in `\fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+Removing empty process `fir16.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:38$61'.
+Found and cleaned up 5 empty switches in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+Removing empty process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:19$513'.
+Found and cleaned up 7 empty switches in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:31$501'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:26$499'.
+Found and cleaned up 10 empty switches in `\spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+Removing empty process `spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:63$9'.
+Removing empty process `spi_slave.$proc$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:45$1'.
+Cleaned up 66 empty switches.
+
+6.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~2 debug messages>
+Optimizing module fir16.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+<suppressed ~5 debug messages>
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+<suppressed ~3 debug messages>
+Optimizing module spi_slave.
+<suppressed ~4 debug messages>
+
+6.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module fir16.
+Deleting now unused module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Deleting now unused module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Deleting now unused module spi_slave.
+<suppressed ~4 debug messages>
+
+6.5. Executing TRIBUF pass.
+
+6.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+6.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 27 unused cells and 295 unused wires.
+<suppressed ~30 debug messages>
+
+6.9. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_spi_dsp_top...
+Found and reported 0 problems.
+
+6.10. Executing OPT pass (performing simple optimizations).
+
+6.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+6.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_fir.$procmux$779: \u_fir.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_fir.$procmux$776: \u_fir.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_tx.$procmux$871: \u_tx.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_tx.$procmux$869: \u_tx.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_tx.$procmux$874: \u_tx.busy -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_fir.$procmux$690.
+    dead port 2/2 on $mux $flatten\u_fir.$procmux$692.
+    dead port 2/2 on $mux $flatten\u_fir.$procmux$698.
+    dead port 2/2 on $mux $flatten\u_fir.$procmux$708.
+    dead port 2/2 on $mux $flatten\u_fir.$procmux$728.
+Removed 5 multiplexer ports.
+<suppressed ~69 debug messages>
+
+6.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 1 changes.
+
+6.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 0 unused cells and 38 unused wires.
+<suppressed ~1 debug messages>
+
+6.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
+
+6.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+    New ctrl vector for $pmux cell $flatten\u_rx.$procmux$895: { $flatten\u_rx.$procmux$905_CMP $flatten\u_rx.$procmux$904_CMP $auto$opt_reduce.cc:134:opt_pmux$1190 }
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 1 changes.
+
+6.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
+
+6.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.10.23. Finished OPT passes. (There is nothing left to do.)
+
+6.11. Executing FSM pass (extract and optimize FSM).
+
+6.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register fpga_spi_dsp_top.u_rx.state.
+Not marking fpga_spi_dsp_top.u_spi.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+6.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_rx.state' from module `\fpga_spi_dsp_top'.
+  found $adff cell for state register: $flatten\u_rx.$procdff$1165
+  root of input selection tree: $flatten\u_rx.$0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $flatten\u_rx.$procmux$896_CMP
+  found ctrl input: $flatten\u_rx.$procmux$900_CMP
+  found ctrl input: $flatten\u_rx.$procmux$904_CMP
+  found ctrl input: $flatten\u_rx.$procmux$905_CMP
+  found ctrl input: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:58$507_Y
+  found ctrl input: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:61$508_Y
+  found state code: 2'11
+  found ctrl input: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:49$504_Y
+  found ctrl input: \u_rx.sync [1]
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $flatten\u_rx.$procmux$905_CMP
+  found ctrl output: $flatten\u_rx.$procmux$904_CMP
+  found ctrl output: $flatten\u_rx.$procmux$900_CMP
+  found ctrl output: $flatten\u_rx.$procmux$896_CMP
+  ctrl inputs: { \u_rx.sync [1] $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:49$504_Y $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:58$507_Y $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:61$508_Y }
+  ctrl outputs: { $flatten\u_rx.$0\state[1:0] $flatten\u_rx.$procmux$896_CMP $flatten\u_rx.$procmux$900_CMP $flatten\u_rx.$procmux$904_CMP $flatten\u_rx.$procmux$905_CMP }
+  transition:       2'00 4'0--- ->       2'01 6'010001
+  transition:       2'00 4'1--- ->       2'00 6'000001
+  transition:       2'10 4'--0- ->       2'10 6'100100
+  transition:       2'10 4'--10 ->       2'10 6'100100
+  transition:       2'10 4'--11 ->       2'11 6'110100
+  transition:       2'01 4'-0-- ->       2'01 6'010010
+  transition:       2'01 4'01-- ->       2'10 6'100010
+  transition:       2'01 4'11-- ->       2'00 6'000010
+  transition:       2'11 4'--0- ->       2'11 6'111000
+  transition:       2'11 4'--1- ->       2'00 6'001000
+
+6.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$1191' from module `\fpga_spi_dsp_top'.
+
+6.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 12 unused cells and 12 unused wires.
+<suppressed ~13 debug messages>
+
+6.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$1191' from module `\fpga_spi_dsp_top'.
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [0].
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [1].
+
+6.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_rx.state$1191' from module `\fpga_spi_dsp_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+6.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_rx.state$1191' from module `fpga_spi_dsp_top':
+-------------------------------------
+
+  Information on FSM $fsm$\u_rx.state$1191 (\u_rx.state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:61$508_Y
+    1: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:58$507_Y
+    2: $flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:49$504_Y
+    3: \u_rx.sync [1]
+
+  Output signals:
+    0: $flatten\u_rx.$procmux$905_CMP
+    1: $flatten\u_rx.$procmux$904_CMP
+    2: $flatten\u_rx.$procmux$900_CMP
+    3: $flatten\u_rx.$procmux$896_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'1---   ->     0 4'0001
+      1:     0 4'0---   ->     2 4'0001
+      2:     1 4'--10   ->     1 4'0100
+      3:     1 4'--0-   ->     1 4'0100
+      4:     1 4'--11   ->     3 4'0100
+      5:     2 4'11--   ->     0 4'0010
+      6:     2 4'01--   ->     1 4'0010
+      7:     2 4'-0--   ->     2 4'0010
+      8:     3 4'--1-   ->     0 4'1000
+      9:     3 4'--0-   ->     3 4'1000
+
+-------------------------------------
+
+6.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_rx.state$1191' from module `\fpga_spi_dsp_top'.
+
+6.12. Executing OPT pass (performing simple optimizations).
+
+6.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~6 debug messages>
+
+6.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+6.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1119 ($adff) from module fpga_spi_dsp_top (D = \u_fir.out_sample, Q = \fir_out).
+Adding EN signal on $procdff$1117 ($adff) from module fpga_spi_dsp_top (D = $procmux$596_Y, Q = \fir_dropped).
+Adding EN signal on $procdff$1116 ($adff) from module fpga_spi_dsp_top (D = $procmux$610_Y, Q = \tx_dropped).
+Adding EN signal on $procdff$1112 ($adff) from module fpga_spi_dsp_top (D = $add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:97$115_Y, Q = \fir_count).
+Adding EN signal on $procdff$1111 ($adff) from module fpga_spi_dsp_top (D = \u_spi.bus_wdata, Q = \fir_in_lo).
+Adding EN signal on $procdff$1110 ($adff) from module fpga_spi_dsp_top (D = \u_spi.bus_wdata, Q = \ctrl).
+Adding EN signal on $procdff$1109 ($adff) from module fpga_spi_dsp_top (D = \u_spi.bus_wdata, Q = \scratch).
+Adding EN signal on $procdff$1108 ($adff) from module fpga_spi_dsp_top (D = \u_rx.data, Q = \rx_byte).
+Adding EN signal on $flatten\u_tx.$procdff$1164 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_tx.$0\shreg[7:0], Q = \u_tx.shreg).
+Adding EN signal on $flatten\u_tx.$procdff$1163 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_tx.$0\bit_idx[3:0], Q = \u_tx.bit_idx).
+Adding EN signal on $flatten\u_tx.$procdff$1162 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_tx.$0\clk_cnt[6:0], Q = \u_tx.clk_cnt).
+Adding EN signal on $flatten\u_tx.$procdff$1160 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_tx.$0\tx[0:0], Q = \u_tx.tx).
+Adding EN signal on $flatten\u_spi.$procdff$1184 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_spi.$procmux$996_Y, Q = \u_spi.addr).
+Adding EN signal on $flatten\u_spi.$procdff$1183 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_spi.$0\is_read[0:0], Q = \u_spi.is_read).
+Adding EN signal on $flatten\u_spi.$procdff$1181 ($adff) from module fpga_spi_dsp_top (D = \u_spi.bus_rdata, Q = \u_spi.rd_buf).
+Adding EN signal on $flatten\u_spi.$procdff$1180 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_spi.$0\tx_shift[7:0], Q = \u_spi.tx_shift).
+Adding EN signal on $flatten\u_spi.$procdff$1179 ($adff) from module fpga_spi_dsp_top (D = { \u_spi.rx_shift [5:0] \u_spi.mosi_q [1] }, Q = \u_spi.rx_shift).
+Adding EN signal on $flatten\u_spi.$procdff$1178 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_spi.$0\bit_cnt[2:0], Q = \u_spi.bit_cnt).
+Adding EN signal on $flatten\u_spi.$procdff$1176 ($adff) from module fpga_spi_dsp_top (D = { \u_spi.rx_shift \u_spi.mosi_q [1] }, Q = \u_spi.bus_wdata).
+Adding EN signal on $flatten\u_spi.$procdff$1175 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_spi.$procmux$1079_Y, Q = \u_spi.bus_addr).
+Adding EN signal on $flatten\u_rx.$procdff$1169 ($adff) from module fpga_spi_dsp_top (D = { \u_rx.sync [1] \u_rx.shreg [7:1] }, Q = \u_rx.shreg).
+Adding EN signal on $flatten\u_rx.$procdff$1168 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_rx.$0\bit_idx[2:0], Q = \u_rx.bit_idx).
+Adding EN signal on $flatten\u_rx.$procdff$1166 ($adff) from module fpga_spi_dsp_top (D = \u_rx.shreg, Q = \u_rx.data).
+Adding EN signal on $flatten\u_fir.$procdff$1159 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[14], Q = \u_fir.taps[15]).
+Adding EN signal on $flatten\u_fir.$procdff$1158 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[13], Q = \u_fir.taps[14]).
+Adding EN signal on $flatten\u_fir.$procdff$1157 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[12], Q = \u_fir.taps[13]).
+Adding EN signal on $flatten\u_fir.$procdff$1156 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[11], Q = \u_fir.taps[12]).
+Adding EN signal on $flatten\u_fir.$procdff$1155 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[10], Q = \u_fir.taps[11]).
+Adding EN signal on $flatten\u_fir.$procdff$1154 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[9], Q = \u_fir.taps[10]).
+Adding EN signal on $flatten\u_fir.$procdff$1153 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[8], Q = \u_fir.taps[9]).
+Adding EN signal on $flatten\u_fir.$procdff$1152 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[7], Q = \u_fir.taps[8]).
+Adding EN signal on $flatten\u_fir.$procdff$1151 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[6], Q = \u_fir.taps[7]).
+Adding EN signal on $flatten\u_fir.$procdff$1150 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[5], Q = \u_fir.taps[6]).
+Adding EN signal on $flatten\u_fir.$procdff$1149 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[4], Q = \u_fir.taps[5]).
+Adding EN signal on $flatten\u_fir.$procdff$1148 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[3], Q = \u_fir.taps[4]).
+Adding EN signal on $flatten\u_fir.$procdff$1147 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[2], Q = \u_fir.taps[3]).
+Adding EN signal on $flatten\u_fir.$procdff$1146 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[1], Q = \u_fir.taps[2]).
+Adding EN signal on $flatten\u_fir.$procdff$1145 ($adff) from module fpga_spi_dsp_top (D = \u_fir.taps[0], Q = \u_fir.taps[1]).
+Adding EN signal on $flatten\u_fir.$procdff$1144 ($adff) from module fpga_spi_dsp_top (D = { \u_spi.bus_wdata \fir_in_lo }, Q = \u_fir.taps[0]).
+Adding EN signal on $flatten\u_fir.$procdff$1132 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86$95_Y, Q = \u_fir.acc_fin).
+Adding EN signal on $flatten\u_fir.$procdff$1131 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$procmux$756_Y, Q = \u_fir.acc).
+Adding EN signal on $flatten\u_fir.$procdff$1130 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$mul$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:81$94_Y, Q = \u_fir.prod).
+Adding EN signal on $flatten\u_fir.$procdff$1129 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$3\fir_coeff$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:71$49.$result[15:0]$90, Q = \u_fir.coef_q).
+Adding EN signal on $flatten\u_fir.$procdff$1128 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$3$mem2reg_rd$\taps$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:70$51_DATA[15:0]$89, Q = \u_fir.tap_q).
+Adding EN signal on $flatten\u_fir.$procdff$1123 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$0\idx[3:0], Q = \u_fir.idx).
+Adding EN signal on $flatten\u_fir.$procdff$1122 ($adff) from module fpga_spi_dsp_top (D = $flatten\u_fir.$3\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$103, Q = \u_fir.out_sample).
+
+6.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 54 unused cells and 64 unused wires.
+<suppressed ~55 debug messages>
+
+6.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~10 debug messages>
+
+6.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+6.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+6.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.12.23. Finished OPT passes. (There is nothing left to do.)
+
+6.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port fpga_spi_dsp_top.$flatten\u_fir.$auto$mem.cc:319:emit$524 ($flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522).
+Removed top 4 bits (of 7) from port B of cell fpga_spi_dsp_top.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:61$106 ($eq).
+Removed top 3 bits (of 7) from port B of cell fpga_spi_dsp_top.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:73$110 ($eq).
+Removed top 7 bits (of 8) from port B of cell fpga_spi_dsp_top.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:97$115 ($add).
+Removed top 3 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$571_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$572_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$573_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$574_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$575_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$576_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$577_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$578_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$579_CMP0 ($eq).
+Removed top 6 bits (of 7) from port B of cell fpga_spi_dsp_top.$procmux$580_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1252 ($ne).
+Removed top 6 bits (of 7) from port B of cell fpga_spi_dsp_top.$flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:108$18 ($add).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$flatten\u_spi.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:99$17 ($eq).
+Removed top 2 bits (of 3) from port B of cell fpga_spi_dsp_top.$flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:97$15 ($add).
+Removed top 3 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:41$518 ($add).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$auto$fsm_map.cc:77:implement_pattern_cache$1223 ($eq).
+Removed top 2 bits (of 3) from port B of cell fpga_spi_dsp_top.$flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:62$509 ($add).
+Removed top 1 bits (of 7) from port B of cell fpga_spi_dsp_top.$flatten\u_rx.$eq$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:49$504 ($eq).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1342 ($ne).
+Removed top 1 bits (of 3) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1310 ($ne).
+Removed top 1 bits (of 4) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1308 ($ne).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1259 ($ne).
+Removed top 3 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$726_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$725_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$724_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$723_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$722_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$721_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$procmux$720_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell fpga_spi_dsp_top.$auto$opt_dff.cc:195:make_patterns_logic$1261 ($ne).
+Removed top 4 bits (of 36) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86$95 ($add).
+Removed top 3 bits (of 4) from port B of cell fpga_spi_dsp_top.$flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:72$91 ($add).
+
+6.14. Executing PEEPOPT pass (run peephole optimizers).
+
+6.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.16. Executing SHARE pass (SAT-based resource sharing).
+
+6.17. Executing TECHMAP pass (map to technology primitives).
+
+6.17.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+6.17.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+6.18. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.20. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522'[0] in module `\fpga_spi_dsp_top': merging output FF to cell.
+
+6.21. Executing WREDUCE pass (reducing word size of cells).
+
+6.22. Executing TECHMAP pass (map to technology primitives).
+
+6.22.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/usr/bin/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+6.22.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/dsp_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `\$__MUL16X16'.
+Successfully finished Verilog frontend.
+
+6.22.3. Continuing TECHMAP pass.
+Using template $paramod$98b5abf51e25760e7ff42b5f29b6a0813dd63380\_80_mul for cells of type $mul.
+Using template $paramod$47854eca91d30af97f481b6f686a93486e1c1fd1\$__MUL16X16 for cells of type $__MUL16X16.
+No more expansions possible.
+<suppressed ~106 debug messages>
+
+6.23. Executing OPT_EXPR pass (perform const folding).
+
+6.24. Executing WREDUCE pass (reducing word size of cells).
+
+6.25. Executing ICE40_DSP pass (map multipliers).
+Checking fpga_spi_dsp_top.$flatten\u_fir.$mul$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:81$94 for iCE40 DSP inference.
+<suppressed ~10 debug messages>
+
+6.26. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fpga_spi_dsp_top:
+  creating $macc model for $add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:97$115 ($add).
+  creating $macc model for $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:72$91 ($add).
+  creating $macc model for $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86$95 ($add).
+  creating $macc model for $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:54$506 ($add).
+  creating $macc model for $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:62$509 ($add).
+  creating $macc model for $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:108$18 ($add).
+  creating $macc model for $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:97$15 ($add).
+  creating $macc model for $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:41$518 ($add).
+  creating $macc model for $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:50$520 ($add).
+  creating $alu model for $macc $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:50$520.
+  creating $alu model for $macc $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:41$518.
+  creating $alu model for $macc $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:97$15.
+  creating $alu model for $macc $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:108$18.
+  creating $alu model for $macc $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:62$509.
+  creating $alu model for $macc $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:54$506.
+  creating $alu model for $macc $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86$95.
+  creating $alu model for $macc $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:72$91.
+  creating $alu model for $macc $add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:97$115.
+  creating $alu cell for $add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:97$115: $auto$alumacc.cc:485:replace_alu$1414
+  creating $alu cell for $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:72$91: $auto$alumacc.cc:485:replace_alu$1417
+  creating $alu cell for $flatten\u_fir.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:86$95: $auto$alumacc.cc:485:replace_alu$1420
+  creating $alu cell for $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:54$506: $auto$alumacc.cc:485:replace_alu$1423
+  creating $alu cell for $flatten\u_rx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_rx.sv:62$509: $auto$alumacc.cc:485:replace_alu$1426
+  creating $alu cell for $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:108$18: $auto$alumacc.cc:485:replace_alu$1429
+  creating $alu cell for $flatten\u_spi.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:97$15: $auto$alumacc.cc:485:replace_alu$1432
+  creating $alu cell for $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:41$518: $auto$alumacc.cc:485:replace_alu$1435
+  creating $alu cell for $flatten\u_tx.$add$/home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:50$520: $auto$alumacc.cc:485:replace_alu$1438
+  created 9 $alu and 0 $macc cells.
+
+6.27. Executing OPT pass (performing simple optimizations).
+
+6.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.27.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.27.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.27.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.27.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.27.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 1 unused cells and 26 unused wires.
+<suppressed ~2 debug messages>
+
+6.27.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.27.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.27.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.27.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.27.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.27.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.27.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.27.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.27.16. Finished OPT passes. (There is nothing left to do.)
+
+6.28. Executing MEMORY pass.
+
+6.28.1. Executing OPT_MEM pass (optimize memories).
+fpga_spi_dsp_top.$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522: removing const-1 lane 9
+Performed a total of 1 transformations.
+
+6.28.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.28.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.28.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.28.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.28.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.28.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.28.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.28.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.28.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.29. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.30. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+using FF mapping for memory fpga_spi_dsp_top.$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522
+<suppressed ~55 debug messages>
+
+6.31. Executing TECHMAP pass (map to technology primitives).
+
+6.31.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+6.31.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+6.31.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+6.32. Executing ICE40_BRAMINIT pass.
+
+6.33. Executing OPT pass (performing simple optimizations).
+
+6.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~35 debug messages>
+
+6.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.33.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.33.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 1 unused cells and 30 unused wires.
+<suppressed ~2 debug messages>
+
+6.33.5. Finished fast OPT passes.
+
+6.34. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522 in module \fpga_spi_dsp_top:
+  created 16 $dff cells and 0 static cells of width 15.
+Extracted data FF from read port 0 of fpga_spi_dsp_top.$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522: $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+6.35. Executing OPT pass (performing simple optimizations).
+
+6.35.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~1 debug messages>
+
+6.35.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.35.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.35.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][6]$1501:
+      Old ports: A=15'111111010100000, B=15'111111001101010, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481
+      New ports: A=2'10, B=2'01, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [1] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [14:8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [6:2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [0] } = { 7'1111110 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [1] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][5]$1498:
+      Old ports: A=15'000010110010001, B=15'000000010011101, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479
+      New ports: A=2'10, B=2'01, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [2] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [14:9] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [7:3] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [1:0] } = { 4'0000 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [8] 5'01001 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [2] 2'01 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][4]$1495:
+      Old ports: A=15'000111011001101, B=15'000101011010110, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478
+      New ports: A=2'01, B=2'10, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [1:0]
+      New connections: $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [14:2] = { 4'0001 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [0] 5'10110 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [1:0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][3]$1492:
+      Old ports: A=15'000101011010110, B=15'000111011001101, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476
+      New ports: A=2'10, B=2'01, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [1:0]
+      New connections: $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [14:2] = { 4'0001 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [0] 5'10110 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [1:0] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][2]$1489:
+      Old ports: A=15'000000010011101, B=15'000010110010001, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475
+      New ports: A=2'01, B=2'10, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [2] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [14:9] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [7:3] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [1:0] } = { 4'0000 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [8] 5'01001 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [2] 2'01 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][1]$1486:
+      Old ports: A=15'111111001101010, B=15'111111010100000, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473
+      New ports: A=2'01, B=2'10, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [1] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [14:8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [6:2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [0] } = { 7'1111110 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [1] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][0]$1483:
+      Old ports: A=15'111111111010110, B=15'111111101001111, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472
+      New ports: A=2'10, B=2'01, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [4] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [14:5] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [3:1] } = { 7'1111111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [4] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][3][7]$1504:
+      Old ports: A=15'111111101001111, B=15'111111111010110, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482
+      New ports: A=2'01, B=2'10, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [4] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [14:5] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [3:1] } = { 7'1111111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [4] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $flatten\u_fir.$procmux$687:
+      Old ports: A=16'0111111111111111, B=16'1000000000000000, Y=$flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104
+      New ports: A=2'01, B=2'10, Y={ $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [15] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] }
+      New connections: $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [14:1] = { $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] $flatten\u_fir.$4\sat16$func$/home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:95$50.$result[15:0]$104 [0] }
+  Optimizing cells in module \fpga_spi_dsp_top.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$1480:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470
+      New ports: A={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [7] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [1] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$a$1481 [1] 1'0 }, B={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [4] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [4] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [0] 2'11 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][3]$b$1482 [0] }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [5:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [14:8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [6] } = { 6'111111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [2:1] }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$1477:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469
+      New ports: A={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [0] 2'01 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [1:0] 1'1 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$a$1478 [1:0] }, B={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [8] 2'01 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][2]$b$1479 [2] 2'01 }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [10] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [4:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [14:11] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [9] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [5] } = { 3'000 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [6] 2'10 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$1474:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467
+      New ports: A={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [8] 2'01 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$a$1475 [2] 2'01 }, B={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [0] 2'01 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [1:0] 1'1 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][1]$b$1476 [1:0] }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [10] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [4:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [14:11] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [9] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [5] } = { 3'000 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [6] 2'10 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$1471:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466
+      New ports: A={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [4] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [4] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [0] 2'11 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$a$1472 [0] }, B={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [7] 2'10 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [1] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][2][0]$b$1473 [1] 1'0 }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [5:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [14:8] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [6] } = { 6'111111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [2:1] }
+  Optimizing cells in module \fpga_spi_dsp_top.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$1468:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464
+      New ports: A={ 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [10] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [8] 1'1 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [6] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$a$1469 [4:0] }, B={ 3'111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [1] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][1]$b$1470 [5:0] }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [10:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [14:13] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [11] } = { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [9] }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$1465:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467, Y=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463
+      New ports: A={ 3'111 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [2] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [7] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [1] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$a$1466 [5:0] }, B={ 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [10] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [6] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [8] 1'1 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [6] 1'0 $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][1][0]$b$1467 [4:0] }, Y={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [10:0] }
+      New connections: { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [14:13] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [11] } = { $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [9] }
+  Optimizing cells in module \fpga_spi_dsp_top.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$1462:
+      Old ports: A=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463, B=$memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464, Y=$$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d
+      New ports: A={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$a$1463 [10:0] }, B={ $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [12] $memory$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdmux[0][0][0]$b$1464 [10:0] }, Y={ $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [12] $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [10:0] }
+      New connections: { $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [14:13] $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [11] } = { $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [12] $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [12] $$flatten\u_fir.$auto$proc_rom.cc:150:do_switch$522$rdreg[0]$d [9] }
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 16 changes.
+
+6.35.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+6.35.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.35.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 1 unused cells and 23 unused wires.
+<suppressed ~2 debug messages>
+
+6.35.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.35.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.35.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_spi_dsp_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+6.35.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_spi_dsp_top.
+Performed a total of 0 changes.
+
+6.35.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.35.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.35.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.35.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.35.16. Finished OPT passes. (There is nothing left to do.)
+
+6.36. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+6.37. Executing TECHMAP pass (map to technology primitives).
+
+6.37.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.37.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+6.37.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_80_ice40_alu for cells of type $alu.
+Using template $paramod$e1270c504307e9914695c839a36c0c6fc6336d88\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_ice40_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_80_ice40_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_80_ice40_alu for cells of type $alu.
+Using template $paramod$b756e651b7db7aeb455331d9a2df073db93fcc2e\_90_pmux for cells of type $pmux.
+Using template $paramod$e85bcdd999a9f7e1064fcb77207041270947b77a\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$9a07484bd0ec14d8fab5665f8cc5f6af312cffb7\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+No more expansions possible.
+<suppressed ~608 debug messages>
+
+6.38. Executing OPT pass (performing simple optimizations).
+
+6.38.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~472 debug messages>
+
+6.38.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~540 debug messages>
+Removed a total of 180 cells.
+
+6.38.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.38.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 109 unused cells and 552 unused wires.
+<suppressed ~110 debug messages>
+
+6.38.5. Finished fast OPT passes.
+
+6.39. Executing ICE40_OPT pass (performing simple optimizations).
+
+6.39.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1414.slice[0].carry: CO=\fir_count [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1417.slice[0].carry: CO=\u_fir.idx [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1423.slice[0].carry: CO=\u_rx.clk_cnt [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1426.slice[0].carry: CO=\u_rx.bit_idx [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1429.slice[0].carry: CO=\u_spi.addr [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1432.slice[0].carry: CO=\u_spi.bit_cnt [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1435.slice[0].carry: CO=\u_tx.bit_idx [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1438.slice[0].carry: CO=\u_tx.clk_cnt [0]
+
+6.39.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~12 debug messages>
+
+6.39.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.39.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.39.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.39.6. Rerunning OPT passes. (Removed registers in this run.)
+
+6.39.7. Running ICE40 specific optimizations.
+
+6.39.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.39.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.39.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.39.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.39.12. Finished OPT passes. (There is nothing left to do.)
+
+6.40. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+6.41. Executing TECHMAP pass (map to technology primitives).
+
+6.41.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+6.41.2. Continuing TECHMAP pass.
+Using template \$_DFF_PP0_ for cells of type $_DFF_PP0_.
+Using template \$_DFFE_PP0P_ for cells of type $_DFFE_PP0P_.
+Using template \$_DFF_PP1_ for cells of type $_DFF_PP1_.
+Using template \$_DFFE_PP1P_ for cells of type $_DFFE_PP1P_.
+No more expansions possible.
+<suppressed ~602 debug messages>
+
+6.42. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.43. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1414.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1417.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1423.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1426.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1429.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1432.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1435.slice[0].carry ($lut).
+Mapping fpga_spi_dsp_top.$auto$alumacc.cc:485:replace_alu$1438.slice[0].carry ($lut).
+
+6.44. Executing ICE40_OPT pass (performing simple optimizations).
+
+6.44.1. Running ICE40 specific optimizations.
+
+6.44.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+<suppressed ~191 debug messages>
+
+6.44.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+<suppressed ~1767 debug messages>
+Removed a total of 589 cells.
+
+6.44.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.44.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+Removed 0 unused cells and 4054 unused wires.
+<suppressed ~1 debug messages>
+
+6.44.6. Rerunning OPT passes. (Removed registers in this run.)
+
+6.44.7. Running ICE40 specific optimizations.
+
+6.44.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_spi_dsp_top.
+
+6.44.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_spi_dsp_top'.
+Removed a total of 0 cells.
+
+6.44.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.44.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_spi_dsp_top..
+
+6.44.12. Finished OPT passes. (There is nothing left to do.)
+
+6.45. Executing TECHMAP pass (map to technology primitives).
+
+6.45.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+6.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+6.46. Executing ABC pass (technology mapping using ABC).
+
+6.46.1. Extracting gate netlist of module `\fpga_spi_dsp_top' to `<abc-temp-dir>/input.blif'..
+Extracted 1174 gates and 1687 wires to a netlist network with 511 inputs and 195 outputs.
+
+6.46.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + dress <abc-temp-dir>/input.blif 
+ABC: Total number of equiv classes                =     258.
+ABC: Participating nodes from both networks       =     576.
+ABC: Participating nodes from the first network   =     259. (  51.90 % of nodes)
+ABC: Participating nodes from the second network  =     317. (  63.53 % of nodes)
+ABC: Node pairs (any polarity)                    =     259. (  51.90 % of names can be moved)
+ABC: Node pairs (same polarity)                   =     244. (  48.90 % of names can be moved)
+ABC: Total runtime =     0.03 sec
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.46.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      498
+ABC RESULTS:        internal signals:      981
+ABC RESULTS:           input signals:      511
+ABC RESULTS:          output signals:      195
+Removing temp directory.
+
+6.47. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+6.48. Executing TECHMAP pass (map to technology primitives).
+
+6.48.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+6.48.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 9 unused cells and 939 unused wires.
+
+6.49. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      567
+  1-LUT                2
+  2-LUT              159
+  3-LUT              144
+  4-LUT              262
+  with \SB_CARRY    (#0)   62
+  with \SB_CARRY    (#1)   62
+
+Eliminating LUTs.
+Number of LUTs:      567
+  1-LUT                2
+  2-LUT              159
+  3-LUT              144
+  4-LUT              262
+  with \SB_CARRY    (#0)   62
+  with \SB_CARRY    (#1)   62
+
+Combining LUTs.
+Number of LUTs:      536
+  1-LUT                2
+  2-LUT              123
+  3-LUT              123
+  4-LUT              288
+  with \SB_CARRY    (#0)   62
+  with \SB_CARRY    (#1)   62
+
+Eliminated 0 LUTs.
+Combined 31 LUTs.
+<suppressed ~3532 debug messages>
+
+6.50. Executing TECHMAP pass (map to technology primitives).
+
+6.50.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+6.50.2. Continuing TECHMAP pass.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$e2f57c114011216f4f021a32a55db95bdb238d92\$lut for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879\$lut for cells of type $lut.
+Using template $paramod$0a14d5e896aa3d4771d458c7bcc847abb47d8244\$lut for cells of type $lut.
+Using template $paramod$97e5ca22b0a7af1da137c70ff3edad3d78753b27\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00111010 for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$04b674496422df8889c01c3744b94097628ccfbc\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$11ec7271d8e6e5aeaace08c13e4c601f10e31038\$lut for cells of type $lut.
+Using template $paramod$608f40069c27841a5b3bdf03643a34bdc8974072\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01111111 for cells of type $lut.
+Using template $paramod$d53578aacfd93124244778d88be0e90eb09c1b1b\$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e\$lut for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$1843b3c15f2447d117e2d5de9b00f791ef5f9fa3\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000101 for cells of type $lut.
+Using template $paramod$2e7a95e82db1d690ae9ba5d10f68b175fa2cb467\$lut for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5\$lut for cells of type $lut.
+Using template $paramod$ef26adabe6060e01077b576cfe34e95e55a26aef\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$c5b694ec89d7629b942ccf6a9be1d39e24f8edec\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$5b82e1bbcbeac7b2f233de5920996c493e0d5fab\$lut for cells of type $lut.
+Using template $paramod$1bf62ab10e48d71d6497bccacf5c70420c470fe9\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111000 for cells of type $lut.
+Using template $paramod$9d707d218adbd63b6f9a0c79d7ee037306fb6296\$lut for cells of type $lut.
+Using template $paramod$5766b753e513aa2393ffc25ef94ebc79dc098484\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$a59507d273cd827eb6c46c37820d50a1b717efdf\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110100 for cells of type $lut.
+Using template $paramod$4972722c284f07fee673f7cb99e6a36ce4a244f0\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$b4410865e8124402796f9dfbf73ef8d279fdbd08\$lut for cells of type $lut.
+Using template $paramod$9c6e6a10ea00e5b0682f6243b802d7839a398197\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$e94afd183fcbde4c849d3e6c314d64883b2488d5\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000111 for cells of type $lut.
+Using template $paramod$f3e1547c4b47e64c590e75cf09078b2507c8cc75\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$e49f6e3576ef1a6d2f58c54414dbb786af8cc869\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001111 for cells of type $lut.
+Using template $paramod$99a2a175d178a040bb1ffceb53184fb0f59423c6\$lut for cells of type $lut.
+Using template $paramod$2167383712a3ef5a7aa9a279cd8db29e1fc2db5f\$lut for cells of type $lut.
+Using template $paramod$af2b970363478c934f632261f05f42c59b0d7a99\$lut for cells of type $lut.
+Using template $paramod$5b13d2ee598c87cdbe912286a35c6fd102e2087c\$lut for cells of type $lut.
+Using template $paramod$dc1606ecc34f5f5599dd6d414e8274d360ab1196\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100111 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011000 for cells of type $lut.
+Using template $paramod$5441bfa52248d70e12ebc89e633521a2fbf8e54a\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod$b1bb76c357802b488b21853f237e08884ac928ad\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10011111 for cells of type $lut.
+Using template $paramod$cc08dba3aac8677e797984bdf18a09dd37547dd3\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$81d8a60fd95b1a9f9ef71c12a774ae6988cb9fd5\$lut for cells of type $lut.
+Using template $paramod$c7da182350c463dac9341b9202c767a484f2d529\$lut for cells of type $lut.
+Using template $paramod$43779580bfffd5d5a9f321249a174febf1dac288\$lut for cells of type $lut.
+Using template $paramod$573269cdf5f92479a3d66b4e920186d363a31a37\$lut for cells of type $lut.
+Using template $paramod$9ce83c401f07863ef6c07aa36141bf86d010bac8\$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1475 debug messages>
+Removed 0 unused cells and 1239 unused wires.
+
+6.51. Executing AUTONAME pass.
+Renamed 10426 objects in module fpga_spi_dsp_top (34 iterations).
+<suppressed ~1487 debug messages>
+
+6.52. Executing HIERARCHY pass (managing design hierarchy).
+
+6.52.1. Analyzing design hierarchy..
+Top module:  \fpga_spi_dsp_top
+
+6.52.2. Analyzing design hierarchy..
+Top module:  \fpga_spi_dsp_top
+Removed 0 unused modules.
+
+6.53. Printing statistics.
+
+=== fpga_spi_dsp_top ===
+
+   Number of wires:                425
+   Number of wire bits:           1502
+   Number of public wires:         425
+   Number of public wire bits:    1502
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1179
+     SB_CARRY                       62
+     SB_DFFER                      538
+     SB_DFFES                        2
+     SB_DFFR                        35
+     SB_DFFS                         5
+     SB_LUT4                       536
+     SB_MAC16                        1
+
+6.54. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_spi_dsp_top...
+Found and reported 0 problems.
+
+6.55. Executing JSON backend.
+
+7. Printing statistics.
+
+=== fpga_spi_dsp_top ===
+
+   Number of wires:                425
+   Number of wire bits:           1502
+   Number of public wires:         425
+   Number of public wire bits:    1502
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1179
+     SB_CARRY                       62
+     SB_DFFER                      538
+     SB_DFFES                        2
+     SB_DFFR                        35
+     SB_DFFS                         5
+     SB_LUT4                       536
+     SB_MAC16                        1
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: d4e589612a, CPU: user 1.25s system 0.04s, MEM: 31.53 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 18% 26x opt_expr (0 sec), 18% 1x abc (0 sec), ...

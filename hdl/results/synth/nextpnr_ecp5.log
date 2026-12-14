@@ -1,0 +1,222 @@
+Info: constraining clock net 'clk' to 100.00 MHz
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      1614/24288     6%
+Info:         logic LUTs:   1546/24288     6%
+Info:         carry LUTs:     68/24288     0%
+Info:           RAM LUTs:      0/ 3036     0%
+Info:          RAMW LUTs:      0/ 6072     0%
+
+Info:      Total DFFs:       580/24288     2%
+
+Info: Packing IOs..
+Info: pin 'uart_tx$tr_io' constrained to Bel 'X0/Y29/PIOC'.
+Info: pin 'uart_rx$tr_io' constrained to Bel 'X0/Y26/PIOC'.
+Info: pin 'spi_sclk$tr_io' constrained to Bel 'X49/Y0/PIOA'.
+Info: pin 'spi_mosi$tr_io' constrained to Bel 'X42/Y0/PIOB'.
+Info: pin 'spi_miso$tr_io' constrained to Bel 'X53/Y0/PIOA'.
+Info: pin 'spi_cs_n$tr_io' constrained to Bel 'X49/Y0/PIOB'.
+Info: pin 'rst_n$tr_io' constrained to Bel 'X20/Y0/PIOB'.
+Info: pin 'led_fir_valid$tr_io' constrained to Bel 'X0/Y2/PIOB'.
+Info: pin 'clk$tr_io' constrained to Bel 'X0/Y14/PIOB'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     131 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0xee80586e
+
+Info: Annotating ports with timing budgets for target frequency 100.00 MHz
+Info: Checksum: 0x2d4f515b
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     9/  197     4%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:     0/   56     0%
+Info: 	          MULT18X18D:     1/   28     3%
+Info: 	              ALU54B:     0/   14     0%
+Info: 	             EHXPLLL:     0/    2     0%
+Info: 	             EXTREFB:     0/    1     0%
+Info: 	                DCUA:     0/    1     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  128     0%
+Info: 	            SIOLOGIC:     0/   69     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/    8     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:   580/24288     2%
+Info: 	        TRELLIS_COMB:  1636/24288     6%
+Info: 	        TRELLIS_RAMW:     0/ 3036     0%
+
+Info: Placed 9 cells based on constraints.
+Info: Creating initial analytic placement for 1543 cells, random placement wirelen = 75056.
+Info:     at initial placer iter 0, wirelen = 684
+Info:     at initial placer iter 1, wirelen = 424
+Info:     at initial placer iter 2, wirelen = 394
+Info:     at initial placer iter 3, wirelen = 392
+Info: Running main analytical placer, max placement attempts per cell = 619941.
+Info:     at iteration #1, type ALL: wirelen solved = 408, spread = 7430, legal = 14683; time = 0.08s
+Info:     at iteration #2, type ALL: wirelen solved = 1094, spread = 5422, legal = 14153; time = 0.09s
+Info:     at iteration #3, type ALL: wirelen solved = 1475, spread = 5145, legal = 12397; time = 0.07s
+Info:     at iteration #4, type ALL: wirelen solved = 1856, spread = 5065, legal = 11330; time = 0.06s
+Info:     at iteration #5, type ALL: wirelen solved = 2146, spread = 4757, legal = 10950; time = 0.06s
+Info:     at iteration #6, type ALL: wirelen solved = 2265, spread = 4409, legal = 11349; time = 0.07s
+Info:     at iteration #7, type ALL: wirelen solved = 2375, spread = 4149, legal = 12096; time = 0.07s
+Info:     at iteration #8, type ALL: wirelen solved = 2336, spread = 3982, legal = 12369; time = 0.07s
+Info:     at iteration #9, type ALL: wirelen solved = 2416, spread = 3859, legal = 12300; time = 0.07s
+Info:     at iteration #10, type ALL: wirelen solved = 2448, spread = 3987, legal = 12227; time = 0.07s
+Info: HeAP Placer Time: 0.84s
+Info:   of which solving equations: 0.20s
+Info:   of which spreading cells: 0.04s
+Info:   of which strict legalisation: 0.50s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 655, wirelen = 10950
+Info:   at iteration #5: temp = 0.000000, timing cost = 432, wirelen = 6755
+Info:   at iteration #10: temp = 0.000000, timing cost = 417, wirelen = 6193
+Info:   at iteration #15: temp = 0.000000, timing cost = 515, wirelen = 5965
+Info:   at iteration #20: temp = 0.000000, timing cost = 582, wirelen = 5838
+Info:   at iteration #25: temp = 0.000000, timing cost = 477, wirelen = 5679
+Info:   at iteration #27: temp = 0.000000, timing cost = 534, wirelen = 5644 
+Info: SA placement time 1.26s
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 87.09 MHz (FAIL at 100.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 7.50 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 7.00 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [ -1482,   -945) |********+
+Info: [  -945,   -408) |*************+
+Info: [  -408,    129) |***********************+
+Info: [   129,    666) |***************************+
+Info: [   666,   1203) |***************************+
+Info: [  1203,   1740) |******************+
+Info: [  1740,   2277) |******************+
+Info: [  2277,   2814) |******************+
+Info: [  2814,   3351) |********************************+
+Info: [  3351,   3888) |******************************+
+Info: [  3888,   4425) |*********************************************+
+Info: [  4425,   4962) |************************************************ 
+Info: [  4962,   5499) |**************************************************+
+Info: [  5499,   6036) |************************************************************ 
+Info: [  6036,   6573) |*****************************************+
+Info: [  6573,   7110) |****************************************+
+Info: [  7110,   7647) |***************************+
+Info: [  7647,   8184) |****************************************+
+Info: [  8184,   8721) |****************************************************+
+Info: [  8721,   9258) |********************************+
+Info: Checksum: 0x173cea54
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 5345 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      235        764 |  235   764 |      4626|       0.13       0.13|
+Info:       2000 |      548       1451 |  313   687 |      3953|       0.10       0.23|
+Info:       3000 |      830       2169 |  282   718 |      3287|       0.08       0.31|
+Info:       4000 |     1098       2741 |  268   572 |      2562|       0.07       0.38|
+Info:       5000 |     1309       3425 |  211   684 |      1776|       0.08       0.46|
+Info:       6000 |     1380       4298 |   71   873 |       848|       0.12       0.58|
+Info:       6851 |     1384       5066 |    4   768 |         0|       0.08       0.66|
+Info: Routing complete.
+Info: Router1 time 0.66s
+Info: Checksum: 0x6f983c4c
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_fir.tap_q_TRELLIS_FF_Q_12.Q
+Info:  1.9  2.5    Net u_fir.tap_q[3] budget 2.774000 ns (23,22) -> (26,13)
+Info:                Sink u_fir.coef_q_MULT18X18D_B0.A3
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:28.27-28.32
+Info:  3.9  6.4  Source u_fir.coef_q_MULT18X18D_B0.P15
+Info:  1.9  8.3    Net u_fir.coef_q_MULT18X18D_B0_P0[15] budget 2.774000 ns (26,13) -> (26,21)
+Info:                Sink u_fir.prod_TRELLIS_FF_Q_16.M
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:81.28-81.42
+Info:                  /usr/bin/../share/yosys/mul2dsp.v:65.23-65.24
+Info:  0.0  8.3  Setup u_fir.prod_TRELLIS_FF_Q_16.M
+Info: 4.5 ns logic, 3.9 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source rst_n$tr_io.O
+Info:  3.3  3.3    Net rst_n$TRELLIS_IO_IN budget 4.670000 ns (20,0) -> (38,22)
+Info:                Sink fir_count_TRELLIS_FF_Q_LSR_LUT4_Z.D
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:63.42-65.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:7.24-7.29
+Info:  0.2  3.6  Source fir_count_TRELLIS_FF_Q_LSR_LUT4_Z.F
+Info:  0.6  4.1    Net fir_count_TRELLIS_FF_Q_LSR budget 4.670000 ns (38,22) -> (38,22)
+Info:                Sink fir_count_TRELLIS_FF_Q.LSR
+Info:  0.4  4.6  Setup fir_count_TRELLIS_FF_Q.LSR
+Info: 0.7 ns logic, 3.9 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source u_spi.cs_q_TRELLIS_FF_Q.Q
+Info:  1.3  1.8    Net u_spi.bit_cnt_TRELLIS_FF_Q_CE_LUT4_Z_C_LUT4_A_Z[2] budget 4.620000 ns (46,3) -> (43,9)
+Info:                Sink spi_miso_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  2.0  Source spi_miso_LUT4_Z.F
+Info:  2.1  4.1    Net spi_miso$TRELLIS_IO_OUT budget 4.619000 ns (43,9) -> (53,0)
+Info:                Sink spi_miso$tr_io.I
+Info:                Defined in:
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:45.13-49.4
+Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:20.24-20.28
+Info: 0.8 ns logic, 3.3 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 119.89 MHz (PASS at 100.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 4.56 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 4.09 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [  1659,   2027) |**+
+Info: [  2027,   2395) |*****+
+Info: [  2395,   2763) |****+
+Info: [  2763,   3131) | 
+Info: [  3131,   3499) |+
+Info: [  3499,   3867) |********+
+Info: [  3867,   4235) |******************+
+Info: [  4235,   4603) |**************************************************+
+Info: [  4603,   4971) |***********************************************+
+Info: [  4971,   5339) |*********************+
+Info: [  5339,   5707) |*****************+
+Info: [  5707,   6075) |*****************************+
+Info: [  6075,   6443) |******************************************+
+Info: [  6443,   6811) |**********************************************************+
+Info: [  6811,   7179) |************************************************************ 
+Info: [  7179,   7547) |*******************************************************+
+Info: [  7547,   7915) |*********************************************+
+Info: [  7915,   8283) |****************************************+
+Info: [  8283,   8651) |******************************************************** 
+Info: [  8651,   9019) |*******************************************************+
+
+Info: Program finished normally.

@@ -1,0 +1,4 @@
+// Reading input .pcf file..
+// Reading input .asc file..
+// Reading 5k chipdb file..
+Can't find chipdb file for device 5k

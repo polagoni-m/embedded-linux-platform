@@ -1,0 +1,20 @@
+
+7. Printing statistics.
+
+=== fpga_spi_dsp_top ===
+
+   Number of wires:               1880
+   Number of wire bits:           3147
+   Number of public wires:        1880
+   Number of public wire bits:    3147
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2621
+     CCU2C                          34
+     L6MUX21                       103
+     LUT4                         1546
+     MULT18X18D                      1
+     PFUMX                         357
+     TRELLIS_FF                    580
+

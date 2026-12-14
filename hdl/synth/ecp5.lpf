@@ -1,0 +1,12 @@
+# ECP5 LFE5U-25F, CABGA256 (ULX3S-like pins). Timing-only target: no board.
+LOCATE COMP "clk" SITE "G2";
+IOBUF PORT "clk" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk" 100 MHZ;
+LOCATE COMP "rst_n" SITE "D6";
+LOCATE COMP "spi_sclk" SITE "B11";
+LOCATE COMP "spi_cs_n" SITE "C11";
+LOCATE COMP "spi_mosi" SITE "A10";
+LOCATE COMP "spi_miso" SITE "A11";
+LOCATE COMP "uart_rx" SITE "M1";
+LOCATE COMP "uart_tx" SITE "L4";
+LOCATE COMP "led_fir_valid" SITE "B2";
