@@ -24,7 +24,9 @@ WORK=/tmp/elp-ota
 log() { echo "elp-ota: $*"; }
 die() { echo "elp-ota: ERROR: $*" >&2; exit 1; }
 
-booted_slot() { sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' /proc/cmdline; }
+CMDLINE=${ELP_OTA_CMDLINE:-/proc/cmdline}  # overridden only by the host tests
+
+booted_slot() { sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' "$CMDLINE"; }
 other_of() { [ "$1" = A ] && echo B || echo A; }
 dev_of() { [ "$1" = A ] && echo /dev/vda2 || echo /dev/vda3; }
 getenv() { fw_printenv -n "$1" 2>/dev/null; }
@@ -87,7 +89,8 @@ mark-good)
 	log "slot $b marked good" ;;
 mark-bad)
 	[ "${2:-}" = other ] || die "usage: elp-ota mark-bad other"
-	o=$(other_of "$(booted_slot)"); fw_setenv "BOOT_${o}_LEFT" 0
+	b=$(booted_slot); [ -n "$b" ] || die "no booted slot"
+	o=$(other_of "$b"); fw_setenv "BOOT_${o}_LEFT" 0
 	log "slot $o marked bad" ;;
 *) echo "usage: elp-ota {status|install BUNDLE|URL|mark-good|mark-bad other}" >&2; exit 2 ;;
 esac
