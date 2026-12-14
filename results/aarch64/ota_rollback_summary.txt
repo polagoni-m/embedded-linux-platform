@@ -1,0 +1,1 @@
+bad bundle 3.0-bad installed to slot B; slot B boot attempts before rollback: 3; final: booted=A other=B BOOT_ORDER=B A BOOT_A_LEFT=3 BOOT_B_LEFT=0 version=1.0

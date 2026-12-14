@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- ~/venvs/elp/bin/python
+rootdir: ~/ws/embedded-linux-platform
+plugins: typeguard-4.1.5, colcon-core-0.21.3, cov-4.1.0
+collecting ... collected 3 items
+
+tests/qemu/test_aarch64_ota.py::test_good_update_switches_slot PASSED    [ 33%]
+tests/qemu/test_aarch64_ota.py::test_bad_update_rolls_back_after_three_attempts PASSED [ 66%]
+tests/qemu/test_aarch64_ota.py::test_tampered_and_foreign_bundles_refused PASSED [100%]
+
+======================== 3 passed in 139.59s (0:02:19) =========================
