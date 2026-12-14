@@ -1,0 +1,46 @@
+#!/bin/sh
+# Post-boot health check for the A/B update scheme.
+#   healthy   -> "elp-ota mark-good" (resets this slot's attempt counter)
+#   unhealthy -> reboot without marking; U-Boot already decremented the
+#                counter, so after BOOT_x_LEFT failed attempts it falls back
+#                to the other slot (same effect as a watchdog reset).
+# Checks: telemetryd is running, passes its self-test and emits valid
+# packets on loopback.
+
+slot=$(sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' /proc/cmdline)
+
+check() {
+	i=0
+	while [ $i -lt 5 ]; do
+		pidof telemetryd >/dev/null && break
+		sleep 1
+		i=$((i + 1))
+	done
+	pidof telemetryd >/dev/null || { echo "elp-health: telemetryd not running"; return 1; }
+	telemetryd --selftest >/dev/null || { echo "elp-health: telemetryd self-test failed"; return 1; }
+	telemetry-probe --port 47800 --count 3 --timeout-ms 3000 --quiet >/dev/null ||
+		{ echo "elp-health: no valid telemetry on 127.0.0.1:47800"; return 1; }
+	return 0
+}
+
+case "$1" in
+start)
+	if [ -z "$slot" ]; then
+		echo "elp-health: not booted through the A/B loader (no rauc.slot=), skipping"
+		exit 0
+	fi
+	if check; then
+		if elp-ota mark-good >/dev/null 2>&1; then
+			echo "elp-health: slot $slot healthy, marked good"
+		else
+			echo "elp-health: slot $slot healthy, but mark-good failed"
+		fi
+	else
+		echo "elp-health: slot $slot UNHEALTHY, rebooting (attempt counter decides rollback)"
+		sync
+		reboot
+	fi
+	;;
+stop) ;;
+*) echo "Usage: $0 {start|stop}"; exit 1 ;;
+esac

@@ -1,0 +1,93 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# elp-ota: minimal A/B updater for the QEMU aarch64 target.
+#
+# Uses the same U-Boot variables as RAUC's "uboot" backend (BOOT_ORDER,
+# BOOT_A_LEFT, BOOT_B_LEFT), read and written with libubootenv's
+# fw_printenv/fw_setenv (/etc/fw_env.config).
+#
+#   elp-ota status               booted slot, other slot, boot variables
+#   elp-ota install BUNDLE|URL   verify, write the inactive slot, switch to it
+#   elp-ota mark-good            reset the booted slot's attempt counter
+#   elp-ota mark-bad other       give the other slot zero attempts
+#
+# Bundle = tar of: manifest, manifest.cms (detached CMS signature of the
+# manifest by a signer certificate issued by the CA in /etc/elp-ota/keyring.pem),
+# rootfs.ext4.gz (its sha256 and size are in the signed manifest).
+set -eu
+
+KEYRING=/etc/elp-ota/keyring.pem
+COMPATIBLE=elp-qemu-aarch64
+ATTEMPTS=3
+WORK=/tmp/elp-ota
+
+log() { echo "elp-ota: $*"; }
+die() { echo "elp-ota: ERROR: $*" >&2; exit 1; }
+
+booted_slot() { sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' /proc/cmdline; }
+other_of() { [ "$1" = A ] && echo B || echo A; }
+dev_of() { [ "$1" = A ] && echo /dev/vda2 || echo /dev/vda3; }
+getenv() { fw_printenv -n "$1" 2>/dev/null; }
+
+status() {
+	b=$(booted_slot)
+	echo "booted=${b:-none} other=$( [ -n "$b" ] && other_of "$b" || echo none)"
+	echo "BOOT_ORDER=$(getenv BOOT_ORDER)"
+	echo "BOOT_A_LEFT=$(getenv BOOT_A_LEFT) BOOT_B_LEFT=$(getenv BOOT_B_LEFT)"
+	[ -r /etc/elp-release ] && sed -n 's/^ELP_VERSION=/version=/p' /etc/elp-release
+}
+
+install_bundle() {
+	src=$1
+	b=$(booted_slot)
+	[ -n "$b" ] || die "not booted through the A/B loader (no rauc.slot= on the command line)"
+	target=$(other_of "$b")
+	dev=$(dev_of "$target")
+	rm -rf "$WORK"; mkdir -p "$WORK"
+	case "$src" in
+	http://*) log "downloading $src"; wget -q -O "$WORK/bundle.tar" "$src" || die "download failed" ;;
+	*) cp "$src" "$WORK/bundle.tar" ;;
+	esac
+	tar -xf "$WORK/bundle.tar" -C "$WORK" manifest manifest.cms rootfs.ext4.gz || die "bundle is not a valid tar with manifest, manifest.cms, rootfs.ext4.gz"
+
+	# 1. signature: manifest signed by a certificate chaining to the keyring
+	openssl cms -verify -binary -inform DER -in "$WORK/manifest.cms" -content "$WORK/manifest" \
+		-CAfile "$KEYRING" -purpose any -out /dev/null 2>"$WORK/verify.err" ||
+		{ cat "$WORK/verify.err" >&2; die "signature verification FAILED, nothing written"; }
+	log "signature OK"
+	# 2. manifest checks
+	m_compat=$(sed -n 's/^compatible=//p' "$WORK/manifest")
+	m_version=$(sed -n 's/^version=//p' "$WORK/manifest")
+	m_sha=$(sed -n 's/^sha256=//p' "$WORK/manifest")
+	[ "$m_compat" = "$COMPATIBLE" ] || die "incompatible bundle '$m_compat' (want $COMPATIBLE)"
+	# 3. payload hash (covered by the signature through the manifest)
+	sha=$(sha256sum "$WORK/rootfs.ext4.gz" | cut -d' ' -f1)
+	[ "$sha" = "$m_sha" ] || die "payload sha256 mismatch, nothing written"
+	log "payload sha256 OK, version $m_version"
+	# 4. write the inactive slot; it cannot boot until the env switch below
+	fw_setenv "BOOT_${target}_LEFT" 0
+	log "writing slot $target ($dev)"
+	gunzip -c "$WORK/rootfs.ext4.gz" | dd of="$dev" bs=1M conv=fsync 2>/dev/null || die "write to $dev failed"
+	sync
+	# 5. switch: give the new slot a fresh attempt counter, then put it first.
+	# Two env writes; if power is lost between them the old order still
+	# applies and the old slot boots, so the order of the writes matters.
+	fw_setenv "BOOT_${target}_LEFT" "$ATTEMPTS"
+	fw_setenv BOOT_ORDER "$target $b"
+	rm -rf "$WORK"
+	log "installed version $m_version to slot $target; reboot to activate (BOOT_ORDER=$(getenv BOOT_ORDER))"
+}
+
+case "${1:-}" in
+status) status ;;
+install) [ $# -eq 2 ] || die "usage: elp-ota install BUNDLE|URL"; install_bundle "$2" ;;
+mark-good)
+	b=$(booted_slot); [ -n "$b" ] || die "no booted slot"
+	fw_setenv "BOOT_${b}_LEFT" "$ATTEMPTS"
+	log "slot $b marked good" ;;
+mark-bad)
+	[ "${2:-}" = other ] || die "usage: elp-ota mark-bad other"
+	o=$(other_of "$(booted_slot)"); fw_setenv "BOOT_${o}_LEFT" 0
+	log "slot $o marked bad" ;;
+*) echo "usage: elp-ota {status|install BUNDLE|URL|mark-good|mark-bad other}" >&2; exit 2 ;;
+esac
