@@ -22,7 +22,7 @@ QEMU -bios u-boot.bin -dtb u-boot-control.dtb
 |---|---|
 | FIT source | `br2-external/board/elp/qemu-aarch64/fit-image.its`: kernel + DTB, a single configuration signed with `sign-images = "kernel", "fdt"` |
 | Signing and key embedding | `br2-external/board/elp/qemu-aarch64/post-build.sh`: `mkimage -f fit-image.its -k keys/dev -K u-boot-control.dtb -r fitImage`. `-K` writes the public key into U-Boot's control DTB and `-r` marks it required. The script then checks `required = "conf"` with `fdtget` and fails the build otherwise |
-| Dev key | `keys/dev/elp-dev.key` and `elp-dev.crt` (RSA-2048, **not secret**, see `keys/dev/README.md`) |
+| Dev key | `keys/dev/elp-dev.key` and `elp-dev.crt` (RSA-2048, generated locally on first build by `scripts/gen_dev_keys.sh`, gitignored; see `keys/dev/README.md`) |
 | U-Boot options | `br2-external/board/elp/qemu-aarch64/uboot.fragment`: `FIT_SIGNATURE`, `RSA`, `FIT_VERBOSE`, and legacy (non-FIT) images disabled so an old-style uImage cannot bypass the check |
 
 ### Two details specific to QEMU

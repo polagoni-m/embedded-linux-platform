@@ -76,7 +76,8 @@ attempt each time. After three attempts U-Boot moves on to the next slot in
    The new slot is tried first after the next reboot.
 
 Bundles are built by `scripts/mkbundle.sh` with the dev signer in
-`keys/dev/ota/`. Those keys are not secret and are for development only.
+`keys/dev/ota/`. Those keys are generated locally by `scripts/gen_dev_keys.sh`
+(gitignored) and are for development only.
 
 ## Tests (`tests/qemu/test_aarch64_ota.py`)
 

@@ -16,6 +16,9 @@ while [ $# -gt 0 ]; do
 	*) echo "unknown option $1" >&2; exit 2 ;;
 	esac
 done
+if [ ! -f "$KEY" ] && [ "$KEY" = "$REPO/keys/dev/ota/dev.key.pem" ]; then
+	"$REPO/scripts/gen_dev_keys.sh" >/dev/null
+fi
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 gzip -1 -n -c "$ROOTFS" > "$WORK/rootfs.ext4.gz"

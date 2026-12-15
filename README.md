@@ -12,8 +12,8 @@ emulation:
 
 **Everything here runs in QEMU, Verilator and Yosys/nextpnr. Nothing has run
 on a physical board.**
-* The keys in `keys/dev/` are development keys and are published on
-  purpose.
+* Development signing keys are generated locally on first build
+  (`scripts/gen_dev_keys.sh`, gitignored); none are committed.
 * This is a learning and portfolio project, not a product BSP.
 * FPGA Fmax figures are nextpnr static-timing estimates, never measured on
   silicon.
@@ -27,7 +27,7 @@ on a physical board.**
 | `daemon/` | `telemetryd`, `telemetry-probe` and `iio-latency` (C++17, MIT) with host unit tests |
 | `scripts/` | QEMU launchers, A/B disk and OTA bundle tools, boot-time measurement, CI kernel-module build |
 | `tests/` | pexpect + QMP end-to-end tests that drive QEMU |
-| `keys/dev/` | DEV KEYS, NOT SECRET: FIT signing key and OTA CA/signer |
+| `keys/dev/` | locally generated dev keys (gitignored): FIT signing key and OTA CA/signer |
 | `hdl/` | fpga-spi-dsp: SystemVerilog RTL, cocotb benches, formal, synthesis |
 | `results/`, `hdl/results/` | logs and numbers produced by the scripts. Every figure in this README comes from these files |
 | `docs/` | [I2C approach](docs/i2c-approach.md), [verified boot](docs/verified-boot.md), [A/B OTA](docs/ota.md), [reproduce](docs/reproduce.md) |

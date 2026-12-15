@@ -10,6 +10,10 @@ set -eu
 BOARD_DIR=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$BOARD_DIR/../../../.." && pwd)
 KEYDIR="$REPO/keys/dev"
+# Dev keys are not in git: generate them locally on first build.
+if [ ! -f "$KEYDIR/elp-dev.key" ] || [ ! -f "$KEYDIR/elp-dev.crt" ] || [ ! -f "$KEYDIR/ota/ca.cert.pem" ]; then
+	"$REPO/scripts/gen_dev_keys.sh"
+fi
 # host-uboot-tools 2025.10 as packaged by Buildroot 2026.02 builds mkimage
 # without CONFIG_TOOLS_FIT_SIGNATURE (it only defines CONFIG_FIT_SIGNATURE), so
 # its mkimage silently writes an unsigned FIT. The mkimage built inside the

@@ -8,3 +8,7 @@ hdl/formal/*/
 !hdl/formal/*.sby
 *.vcd
 *.fst
+# development signing keys are generated locally by scripts/gen_dev_keys.sh
+keys/dev/*.key
+keys/dev/*.crt
+keys/dev/ota/
