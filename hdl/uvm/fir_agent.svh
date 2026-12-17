@@ -5,7 +5,10 @@
 class fir_item extends uvm_sequence_item;
   rand shortint     sample;
   rand int unsigned gap;      // idle clk_a cycles before this sample is offered
-  constraint c_sample { sample dist { 0 := 2, 16'sh7fff := 2, -16'sh8000 := 2,
+  // Full-scale negative is written -32768, not -16'sh8000: Verilator 5.054
+  // evaluates -16'sh8000 in a dist as +32768 (outside shortint), so that item
+  // was never chosen and random runs never produced -32768.
+  constraint c_sample { sample dist { 0 := 2, 32767 := 2, -32768 := 2,
                                       [1:255] :/ 8, [-255:-1] :/ 8,
                                       [256:16383] :/ 30, [-16384:-256] :/ 30,
                                       [16384:32766] :/ 9, [-32767:-16385] :/ 9 }; }

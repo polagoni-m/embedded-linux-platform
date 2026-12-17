@@ -69,7 +69,7 @@ class fir_coverage extends uvm_subscriber #(fir_obs);
     cp_sample: coverpoint x {
       bins zero      = {0};
       bins max_pos   = {16'sh7fff};
-      bins max_neg   = {-16'sh8000};
+      bins max_neg   = {-32768};
       bins small_pos = {[1:255]};
       bins small_neg = {[-255:-1]};
       bins mid_pos   = {[256:16383]};
