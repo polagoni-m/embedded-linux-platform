@@ -1,4 +1,4 @@
-# SVA in rtl/cdc/async_fifo.sv: are the assertions live? (Verilator --assert)
+# SVA in rtl/cdc/async_fifo.sv: can the assertions fire? (Verilator --assert)
 
 tb/async_fifo_sva_tb.sv: random pushes and pops, wclk 6.002 ns, rclk 9.998 ns, 20 us.
 The mutant registers the binary pointer in place of its Gray copy.

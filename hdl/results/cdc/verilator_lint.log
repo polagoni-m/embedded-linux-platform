@@ -1,6 +1,6 @@
 $ verilator --lint-only -Wall -Wno-DECLFILENAME -DSYNTHESIS rtl/cdc/*.sv rtl/fir16.sv --top-module fir_cdc_wrap
 (Verilator 5.054 2026-11-01)
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev conda-forge build 
-- Verilator: Built from 0.123 MB sources in 7 modules, into 0.058 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.010 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.010 s on 1 threads; allocated 21.359 MB
+- Verilator: Built from 0.126 MB sources in 7 modules, into 0.058 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.010 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.010 s on 1 threads; allocated 21.355 MB
 exit status: 0

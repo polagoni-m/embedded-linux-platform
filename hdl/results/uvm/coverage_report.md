@@ -5,13 +5,13 @@ Source: `coverage_merged.dat` (verilator_coverage merge of every run's covergrou
 
 | Covergroup | Item | Bins | Hit | Coverage | Random only |
 |---|---|---|---|---|---|
-| cg_fir_in | cp_sample | 9 | 9 | 100.0% | 88.9% |
+| cg_fir_in | cp_sample | 9 | 9 | 100.0% | 100.0% |
 | cg_fir_in | cp_gap | 4 | 4 | 100.0% | 100.0% |
 | cg_fir_in | cp_in_stall | 2 | 2 | 100.0% | 100.0% |
 | cg_fir_in | cp_ratio | 4 | 4 | 100.0% | 100.0% |
 | cg_fir_in | x_ratio_gap | 16 | 16 | 100.0% | 100.0% |
 | cg_fir_in | x_ratio_stall | 8 | 8 | 100.0% | 100.0% |
-| **cg_fir_in** | **all items** | | | **100.0%** | **98.1%** |
+| **cg_fir_in** | **all items** | | | **100.0%** | **100.0%** |
 | cg_fir_out | cp_sat | 3 | 3 | 100.0% | 33.3% |
 | cg_fir_out | cp_out_stall | 2 | 2 | 100.0% | 100.0% |
 | cg_fir_out | x_sat_stall | 6 | 6 | 100.0% | 33.3% |
@@ -29,7 +29,7 @@ Source: `coverage_merged.dat` (verilator_coverage merge of every run's covergrou
 
 ## Summary
 
-* `cg_fir_in`: 100.0% (random tests alone: 98.1%)
+* `cg_fir_in`: 100.0% (random tests alone: 100.0%)
 * `cg_fir_out`: 100.0% (random tests alone: 55.6%)
 * `cg_spi`: 100.0% (random tests alone: 100.0%)
 
@@ -39,7 +39,6 @@ None: every defined bin was hit at least once.
 
 ## Bins hit only by the directed tests
 
-* `cg_fir_in.cp_sample.max_neg`
 * `cg_fir_out.cp_sat.sat_pos`
 * `cg_fir_out.cp_sat.sat_neg`
 * `cg_fir_out.x_sat_stall.<sat_neg,backpressured>`
@@ -55,13 +54,13 @@ None: every defined bin was hit at least once.
 |---|---|---|
 | `zero` | 263 | 131 |
 | `max_pos` | 342 | 125 |
-| `max_neg` | 220 | 0 |
+| `max_neg` | 321 | 101 |
 | `small_pos` | 475 | 471 |
-| `small_neg` | 478 | 478 |
-| `mid_pos` | 1873 | 1797 |
-| `mid_neg` | 1952 | 1850 |
-| `large_pos` | 578 | 578 |
-| `large_neg` | 587 | 567 |
+| `small_neg` | 476 | 476 |
+| `mid_pos` | 1848 | 1772 |
+| `mid_neg` | 1926 | 1824 |
+| `large_pos` | 557 | 557 |
+| `large_neg` | 560 | 540 |
 
 </details>
 

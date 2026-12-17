@@ -239,8 +239,10 @@ SystemVerilog UVM reference implementation, fetched at build time. This is
 real SystemVerilog UVM, not pyuvm: classes, the factory, `uvm_config_db`,
 sequences, TLM analysis ports, phases and objections, `randomize()` with
 constraints (Verilator solves them with z3) and covergroups with crosses
-(`--coverage-user`, merged with `verilator_coverage`). Verilator supports
-UVM from 5.052; the Ubuntu 24.04 package (5.020) cannot run it.
+(`--coverage-user`, merged with `verilator_coverage`). The Ubuntu 24.04
+Verilator package (5.020) is too old for this: among other things it ignores
+`randomize()` constraints (CONSTRAINTIGN). CI installs 5.054 from a pinned
+conda lock file (`hdl/ci/verilator-linux-64.lock`).
 
 **Testbench (`hdl/uvm/`).**
 * `spi_agent`: sequence item (R/W, address, burst length, data, SCLK rate,
@@ -268,13 +270,13 @@ UVM from 5.052; the Ubuntu 24.04 package (5.020) cannot run it.
 `fir_corner_test` with seeds 1-4, `spi_corner_test`. Totals: SPI 4090 frames,
 5747 register writes, 9527 reads checked, 0 mismatches; FIR 6768 samples, 6768
 outputs matched bit-exact (80 saturated), 0 mismatches; 1044 metastability
-events injected. Testbench build 92 s on 12 threads; each run takes a few seconds.
+events injected. Testbench build 77 s on 12 threads; each run takes a few seconds.
 
 **Functional coverage** (`hdl/results/uvm/coverage_report.md`, merged over
 all runs): `cg_spi` 100%, `cg_fir_in` 100%, `cg_fir_out` 100%;
-no bin left unhit. The random tests alone reach 100% / 98.1% / 55.6%: full-scale
-negative input and output saturation (alone and crossed with back-pressure)
-come only from the directed tests, which is why they exist.
+no bin left unhit. The random tests alone reach 100% / 100% / 55.6%: output
+saturation (alone and crossed with back-pressure) comes only from the directed
+tests, which is why they exist.
 
 **CDC design (`hdl/rtl/cdc/`).**
 * `sync_2ff`: 2-flop synchroniser. With `+define+CDC_META_SIM` an input bit
@@ -304,9 +306,10 @@ that SCLK/CS_n/MOSI reconverge, which the SPI protocol makes safe.
   free, with a formal metastability model in `sync_2ff`): unbounded proof (ABC PDR) PASS and 40-step BMC PASS
 for: occupancy never above the depth (no overflow/underflow), a full FIFO is
 always flagged full, an empty FIFO always flagged empty, Gray copies match and
-step by one bit; "FIFO full" reachable in frame 16 (non-vacuity)
+step by one bit; either side's reset may be released first; "FIFO full"
+reachable in frame 16 (non-vacuity)
 (`hdl/results/cdc/formal_async_fifo.md`).
-* **SVA liveness**: a small bench runs the FIFO SVA on the real RTL (979 pushes,
+* **SVA non-vacuity**: a small bench runs the FIFO SVA on the real RTL (979 pushes,
 971 pops, 0 data errors, 0 assertion failures) and on a mutant that registers
 the binary pointer as its "Gray" copy (839 assertion failures)
 (`hdl/results/cdc/sva_async_fifo.md`).
@@ -328,13 +331,17 @@ structural checks, not on a passing simulation.
   commercial CDC tool (Spyglass CDC, Questa CDC, Conformal): no reset-domain
   crossing analysis, no glitch analysis beyond "logic in front of a
   synchroniser", no protocol inference beyond the cdc_gray / cdc_fifo_mem
-  attributes, and reconvergence is only reported, not proven safe.
+  attributes, and reconvergence is only reported, not proven safe. The
+  cdc_gray attribute is trusted, not checked, by the script: that the
+  pointer really steps by one bit is checked by the SVA and the formal proof.
 * The metastability models are behavioural (random old/new value within a
   window, at most one cycle late); they say nothing about MTBF.
 * Free-tool UVM: uvm-core is compiled with `UVM_NO_DPI` (no DPI-based HDL
   back-door access or command-line regex overrides), there is no UVM register
   layer (RAL) model - the SPI register model is a plain class - and
-  Verilator's UVM and covergroup support is recent (5.052/5.054).
+  Verilator's UVM, constraint and covergroup support is recent (this flow
+  found one constraint-evaluation quirk: `-16'sh8000` in a `dist`, see
+  `hdl/uvm/fir_agent.svh`).
 * The register model does not predict UART timing: after a write to
   UART_TXDATA the UART status/data reads are not scored (counted as masked);
   the directed test checks them itself.
@@ -362,7 +369,7 @@ files are listed per row.
 | Functional coverage | 10 groups, all bins hit (including 256/256 UART byte values and 14/14 SPI write addresses) | `hdl/results/cocotb_summary.md` |
 | Formal | proof PASS, BMC-40 PASS, 3/3 cover targets reached, 3/3 mutants caught | `hdl/results/formal.md` |
 | UVM regression (Verilator 5.054, uvm-core 2020.3.1) | 45/45 runs PASS (2 random tests x 20 seeds, 4 + 1 directed runs); 9527 SPI reads and 6768 FIR outputs checked, 0 mismatches | `hdl/results/uvm/regression.md` |
-| UVM functional coverage, merged | cg_spi 100%, cg_fir_in 100%, cg_fir_out 100% (random tests alone 100% / 98.1% / 55.6%) | `hdl/results/uvm/coverage_report.md` |
+| UVM functional coverage, merged | cg_spi 100%, cg_fir_in 100%, cg_fir_out 100% (random tests alone 100% / 100% / 55.6%) | `hdl/results/uvm/coverage_report.md` |
 | Structural CDC check | correct design 0 ERROR; 3/3 broken crossings caught (CDC-NOSYNC, CDC-COMBO, CDC-BUS) | `hdl/results/cdc/cdc_lint.md` |
 | Async FIFO formal (multiclock) | proof PASS, BMC-40 PASS, full reachable (frame 16) | `hdl/results/cdc/formal_async_fifo.md` |
 | FIR quantisation | SQNR 79.6 dB vs float; stopband 25.34 dB (float and Q1.15) | `hdl/results/fir_quantization.md` |

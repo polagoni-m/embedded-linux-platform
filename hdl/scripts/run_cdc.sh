@@ -152,7 +152,7 @@ vrc=$?
 } > "$OUT/verilator_lint.log"
 [ $vrc = 0 ] || status=1
 
-# ---------------- SVA liveness: real FIFO vs a mutant ----------------
+# ---------------- SVA non-vacuity: real FIFO vs a mutant ----------------
 SM=$OUT/sva_async_fifo.md
 sva_run() {  # name, fifo source
 	local name=$1 src=$2 d=$B/sva_$1
@@ -168,7 +168,7 @@ sva_run() {  # name, fifo source
 	echo "$nf"
 }
 {
-	echo "# SVA in rtl/cdc/async_fifo.sv: are the assertions live? (Verilator --assert)"
+	echo "# SVA in rtl/cdc/async_fifo.sv: can the assertions fire? (Verilator --assert)"
 	echo
 	echo "tb/async_fifo_sva_tb.sv: random pushes and pops, wclk 6.002 ns, rclk 9.998 ns, 20 us."
 	echo "The mutant registers the binary pointer in place of its Gray copy."
