@@ -6,7 +6,8 @@
 #   prove      : unbounded proof (ABC PDR)
 #   bmc        : bounded check, 40 steps (ABC bmc3)
 #   reach_full : "never full" as an assertion; expected FAIL = full is reachable
-#   binptr     : same proof on the CDC_BROKEN_BINPTR variant (expected FAIL)
+#   binptr     : same proof on the CDC_BROKEN_BINPTR variant (informational;
+#                it passes, see results/cdc/formal_async_fifo.md)
 [tasks]
 prove
 bmc

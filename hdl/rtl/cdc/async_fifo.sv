@@ -135,8 +135,8 @@ module async_fifo #(
   always @(*) if (!f_past_valid) assume (!wrst_n && !rrst_n);
   always @(posedge f_gclk) if (f_past_valid && $past(wrst_n)) assume (wrst_n);
   always @(posedge f_gclk) if (f_past_valid && $past(rrst_n)) assume (rrst_n);
-  // The two resets are released together (one system reset, two synchronisers).
-  always @(*) assume (wrst_n == rrst_n);
+  // The two resets are released independently (in fir_cdc_wrap each comes
+  // from its own reset_sync), so either side may leave reset first.
 
   logic [AW:0] f_fill;
   assign f_fill = wbin - rbin;
