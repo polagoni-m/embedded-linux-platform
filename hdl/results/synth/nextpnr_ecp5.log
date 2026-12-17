@@ -149,14 +149,14 @@ Info:  0.5  0.5  Source u_fir.tap_q_TRELLIS_FF_Q_12.Q
 Info:  1.9  2.5    Net u_fir.tap_q[3] budget 2.774000 ns (23,22) -> (26,13)
 Info:                Sink u_fir.coef_q_MULT18X18D_B0.A3
 Info:                Defined in:
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:28.27-28.32
+Info:                  <repo>/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  <repo>/hdl/rtl/fir16.sv:28.27-28.32
 Info:  3.9  6.4  Source u_fir.coef_q_MULT18X18D_B0.P15
 Info:  1.9  8.3    Net u_fir.coef_q_MULT18X18D_B0_P0[15] budget 2.774000 ns (26,13) -> (26,21)
 Info:                Sink u_fir.prod_TRELLIS_FF_Q_16.M
 Info:                Defined in:
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fir16.sv:81.28-81.42
+Info:                  <repo>/hdl/rtl/fpga_spi_dsp_top.sv:74.9-78.4
+Info:                  <repo>/hdl/rtl/fir16.sv:81.28-81.42
 Info:                  /usr/bin/../share/yosys/mul2dsp.v:65.23-65.24
 Info:  0.0  8.3  Setup u_fir.prod_TRELLIS_FF_Q_16.M
 Info: 4.5 ns logic, 3.9 ns routing
@@ -167,8 +167,8 @@ Info:  0.0  0.0  Source rst_n$tr_io.O
 Info:  3.3  3.3    Net rst_n$TRELLIS_IO_IN budget 4.670000 ns (20,0) -> (38,22)
 Info:                Sink fir_count_TRELLIS_FF_Q_LSR_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:63.42-65.4
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/uart_tx.sv:7.24-7.29
+Info:                  <repo>/hdl/rtl/fpga_spi_dsp_top.sv:63.42-65.4
+Info:                  <repo>/hdl/rtl/uart_tx.sv:7.24-7.29
 Info:  0.2  3.6  Source fir_count_TRELLIS_FF_Q_LSR_LUT4_Z.F
 Info:  0.6  4.1    Net fir_count_TRELLIS_FF_Q_LSR budget 4.670000 ns (38,22) -> (38,22)
 Info:                Sink fir_count_TRELLIS_FF_Q.LSR
@@ -186,8 +186,8 @@ Info:  0.2  2.0  Source spi_miso_LUT4_Z.F
 Info:  2.1  4.1    Net spi_miso$TRELLIS_IO_OUT budget 4.619000 ns (43,9) -> (53,0)
 Info:                Sink spi_miso$tr_io.I
 Info:                Defined in:
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/fpga_spi_dsp_top.sv:45.13-49.4
-Info:                  /home/mayank/ws/embedded-linux-platform/hdl/rtl/spi_slave.sv:20.24-20.28
+Info:                  <repo>/hdl/rtl/fpga_spi_dsp_top.sv:45.13-49.4
+Info:                  <repo>/hdl/rtl/spi_slave.sv:20.24-20.28
 Info: 0.8 ns logic, 3.3 ns routing
 
 Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 119.89 MHz (PASS at 100.00 MHz)

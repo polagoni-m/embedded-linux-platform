@@ -1,10 +1,10 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
     <property name="random_seed" value="1797252156" />
-    <testcase name="tx_waveform" classname="test_uart" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_uart.py" lineno="68" time="0.003490924835205078" sim_time_ns="880.001" ratio_time="252082.4828782953" />
-    <testcase name="loopback_all_bytes" classname="test_uart" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_uart.py" lineno="82" time="0.9989488124847412" sim_time_ns="210130.00100000002" ratio_time="210351.11947060825" />
-    <testcase name="loopback_random" classname="test_uart" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_uart.py" lineno="97" time="1.179657220840454" sim_time_ns="246210.00100000002" ratio_time="208713.1724795328" />
-    <testcase name="framing_error" classname="test_uart" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_uart.py" lineno="112" time="0.01634049415588379" sim_time_ns="3270.0009999999893" ratio_time="200116.40828025673" />
-    <testcase name="start_glitch_rejected" classname="test_uart" file="/home/mayank/ws/embedded-linux-platform/hdl/tb/test_uart.py" lineno="132" time="0.0049364566802978516" sim_time_ns="1030.0009999999893" ratio_time="208651.88670871552" />
+    <testcase name="tx_waveform" classname="test_uart" file="&lt;repo&gt;/hdl/tb/test_uart.py" lineno="68" time="0.003490924835205078" sim_time_ns="880.001" ratio_time="252082.4828782953" />
+    <testcase name="loopback_all_bytes" classname="test_uart" file="&lt;repo&gt;/hdl/tb/test_uart.py" lineno="82" time="0.9989488124847412" sim_time_ns="210130.00100000002" ratio_time="210351.11947060825" />
+    <testcase name="loopback_random" classname="test_uart" file="&lt;repo&gt;/hdl/tb/test_uart.py" lineno="97" time="1.179657220840454" sim_time_ns="246210.00100000002" ratio_time="208713.1724795328" />
+    <testcase name="framing_error" classname="test_uart" file="&lt;repo&gt;/hdl/tb/test_uart.py" lineno="112" time="0.01634049415588379" sim_time_ns="3270.0009999999893" ratio_time="200116.40828025673" />
+    <testcase name="start_glitch_rejected" classname="test_uart" file="&lt;repo&gt;/hdl/tb/test_uart.py" lineno="132" time="0.0049364566802978516" sim_time_ns="1030.0009999999893" ratio_time="208651.88670871552" />
   </testsuite>
 </testsuites>
