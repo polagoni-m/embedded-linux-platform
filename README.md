@@ -29,6 +29,7 @@ on a physical board.**
 | `tests/` | pexpect + QMP end-to-end tests that drive QEMU |
 | `keys/dev/` | locally generated dev keys (gitignored): FIT signing key and OTA CA/signer |
 | `hdl/` | fpga-spi-dsp: SystemVerilog RTL, cocotb benches, formal, synthesis |
+| `hdl/uvm/`, `hdl/rtl/cdc/` | SystemVerilog UVM testbench; CDC blocks (synchroniser, async FIFO, FIR in its own clock domain) |
 | `results/`, `hdl/results/` | logs and numbers produced by the scripts. Every figure in this README comes from these files |
 | `docs/` | [I2C approach](docs/i2c-approach.md), [verified boot](docs/verified-boot.md), [A/B OTA](docs/ota.md), [reproduce](docs/reproduce.md) |
 
@@ -214,6 +215,130 @@ Tests in `tests/qemu/test_vexpress_sensor.py` cover:
 * **Synthesis.** Yosys + nextpnr for iCE40 UP5K (bitstream with `icepack`)
   and ECP5 25F (place and route and timing only).
 
+## UVM + CDC verification (`hdl/uvm/`, `hdl/rtl/cdc/`)
+
+A SystemVerilog UVM testbench for the SPI register interface and for the FIR,
+and a clock-domain-crossing extension: the FIR moved into its own clock
+domain behind two asynchronous FIFOs. Simulation, formal and static checks
+only; nothing here has run on an FPGA board.
+
+```
+ tb_top
+ +-- fpga_spi_dsp_top (clk 100 MHz)  <-- spi_agent: SCLK generated asynchronously to clk
+ |                                       (half period 4..16 clk + a random fraction)
+ +-- fir_cdc_wrap                     <-- fir_agent on clk_a (driver, sink, monitor)
+       clk_a | in  --> async_fifo (Gray ptrs) --> fir16 (clk_b) --> async_fifo --> out | clk_a
+             | enable -> sync_2ff ------------------> clk_b
+             | b_busy <- sync_2ff <------------------ clk_b
+       clk_a / clk_b periods 2-100 ns, ratio 0.1x-10x, jitter on clk_b, chosen per seed
+```
+
+**Simulator and UVM.** Verilator 5.054 (conda-forge build, installed in user
+space with micromamba) running Accellera **uvm-core 2020.3.1**, the
+SystemVerilog UVM reference implementation, fetched at build time. This is
+real SystemVerilog UVM, not pyuvm: classes, the factory, `uvm_config_db`,
+sequences, TLM analysis ports, phases and objections, `randomize()` with
+constraints (Verilator solves them with z3) and covergroups with crosses
+(`--coverage-user`, merged with `verilator_coverage`). Verilator supports
+UVM from 5.052; the Ubuntu 24.04 package (5.020) cannot run it.
+
+**Testbench (`hdl/uvm/`).**
+* `spi_agent`: sequence item (R/W, address, burst length, data, SCLK rate,
+  optional CS abort mid-byte), mode-0 driver, pin-level monitor.
+* `spi_scoreboard`: register model of `fpga_spi_dsp_top` (FIR registers
+  predicted with a bit-exact FIR model); every MISO byte of every read is
+  checked, including address wrap 0x7F -> 0x00.
+* `fir_agent`: driver with random gaps, sink with random `out_ready` and
+  random `enable` pauses, monitor on the clk_a ports; `fir_scoreboard` with
+  the bit-exact FIR model (coefficients from the same `fir_coeffs.svh`).
+* Covergroups: `cg_spi` (R/W x 11 address regions, burst lengths, SCLK
+  rate incl. the f_clk/8 limit, wrap, abort, 3 crosses), `cg_fir_in` (sample
+  ranges, gaps, FIFO-full stalls, clock-ratio buckets, 2 crosses),
+  `cg_fir_out` (saturation x back-pressure).
+* Tests: `spi_rand_test` and `fir_rand_test` (constrained random),
+  `spi_corner_test` (SCLK exactly at f_clk/8, CS released at every bit of a
+  byte, wrapping bursts, unmapped space, FIR impulse and saturation through
+  the registers, UART loopback and overrun) and `fir_corner_test` (impulses,
+  positive/negative saturation with and without back-pressure, both FIFOs
+  full, FIR side paused through the synchronised enable, full-scale
+  Nyquist input).
+
+**Regression** (`hdl/scripts/run_uvm.sh 20`, `hdl/results/uvm/regression.md`):
+45 runs, 45 PASS: `spi_rand_test` and `fir_rand_test` with seeds 1-20,
+`fir_corner_test` with seeds 1-4, `spi_corner_test`. Totals: SPI 4090 frames,
+5747 register writes, 9527 reads checked, 0 mismatches; FIR 6768 samples, 6768
+outputs matched bit-exact (80 saturated), 0 mismatches; 1044 metastability
+events injected. Testbench build 92 s on 12 threads; each run takes a few seconds.
+
+**Functional coverage** (`hdl/results/uvm/coverage_report.md`, merged over
+all runs): `cg_spi` 100%, `cg_fir_in` 100%, `cg_fir_out` 100%;
+no bin left unhit. The random tests alone reach 100% / 98.1% / 55.6%: full-scale
+negative input and output saturation (alone and crossed with back-pressure)
+come only from the directed tests, which is why they exist.
+
+**CDC design (`hdl/rtl/cdc/`).**
+* `sync_2ff`: 2-flop synchroniser. With `+define+CDC_META_SIM` an input bit
+  that changed less than 300 ps before the sampling edge resolves at random to
+  the old or the new value (latency 2 or 3 cycles); the regression runs with
+  this metastability injection on and counts the events per synchroniser.
+* `async_fifo`: Gray-code pointers (N+1 bits), pessimistic full/empty,
+  first-word fall-through; SVA: one-bit Gray steps, pointers hold on push
+  while full / pop while empty, Gray copy matches the binary pointer.
+* `reset_sync` per domain (asynchronous assert, synchronous release).
+* `fir_cdc_wrap`: one result in flight, so the return FIFO cannot overflow
+  (also an SVA).
+
+**CDC checks** (`hdl/scripts/run_cdc.sh`, results in `hdl/results/cdc/`):
+* **Structural CDC check** (`hdl/scripts/cdc_lint.py`, on the flattened
+  Yosys netlist): finds every flop/memory input that depends on another clock
+  and classifies it as 2-flop synchroniser, Gray-coded bus, FIFO-memory
+  waiver, reconvergence warning or error. The correct wrapper has 0 ERROR (synchronisers and
+Gray buses recognised, FIFO memory waived, 1 reviewed reconvergence WARN). The
+three deliberately broken variants are all caught: `CDC_BROKEN_NOSYNC`
+(enable used in clk_b unsynchronised) -> CDC-NOSYNC, `CDC_BROKEN_COMBO` (AND gate
+in front of the synchroniser) -> CDC-COMBO, `CDC_BROKEN_BINPTR` (binary FIFO
+pointers synchronised bit by bit) -> CDC-BUS (`hdl/results/cdc/cdc_lint.md`).
+On the existing `spi_slave` it infers the three input synchronisers and warns
+that SCLK/CS_n/MOSI reconverge, which the SPI protocol makes safe.
+* **Formal** (`hdl/formal/async_fifo.sby`, SymbiYosys multiclock, both clocks
+  free, with a formal metastability model in `sync_2ff`): unbounded proof (ABC PDR) PASS and 40-step BMC PASS
+for: occupancy never above the depth (no overflow/underflow), a full FIFO is
+always flagged full, an empty FIFO always flagged empty, Gray copies match and
+step by one bit; "FIFO full" reachable in frame 16 (non-vacuity)
+(`hdl/results/cdc/formal_async_fifo.md`).
+* **SVA liveness**: a small bench runs the FIFO SVA on the real RTL (979 pushes,
+971 pops, 0 data errors, 0 assertion failures) and on a mutant that registers
+the binary pointer as its "Gray" copy (839 assertion failures)
+(`hdl/results/cdc/sva_async_fifo.md`).
+* **Verilator lint** `-Wall` on the CDC RTL: clean (`verilator_lint.log`).
+
+**Binary-pointer experiment.** With binary pointers synchronised bit by bit, 10 seeds of
+`fir_rand_test` with metastability injection (2000 ps window) did not fail, and
+neither did the formal proof with the one-cycle metastability model
+(`hdl/results/uvm/broken_binptr.md`, `hdl/results/cdc/formal_async_fifo.md`).
+In this FIFO a mixed pointer value lasts one cycle and each side can act on it
+only once, so the occupancy properties survive. Only the structural rule
+(CDC-BUS) flags the bug - a concrete case of why CDC sign-off relies on
+structural checks, not on a passing simulation.
+
+**Limitations of this part.**
+* Simulation, formal and static checks only; no FPGA board, no gate-level or
+  post-route CDC analysis, no SDC constraints on the synchroniser paths.
+* `cdc_lint.py` is a small rule-based checker written for this repo, not a
+  commercial CDC tool (Spyglass CDC, Questa CDC, Conformal): no reset-domain
+  crossing analysis, no glitch analysis beyond "logic in front of a
+  synchroniser", no protocol inference beyond the cdc_gray / cdc_fifo_mem
+  attributes, and reconvergence is only reported, not proven safe.
+* The metastability models are behavioural (random old/new value within a
+  window, at most one cycle late); they say nothing about MTBF.
+* Free-tool UVM: uvm-core is compiled with `UVM_NO_DPI` (no DPI-based HDL
+  back-door access or command-line regex overrides), there is no UVM register
+  layer (RAL) model - the SPI register model is a plain class - and
+  Verilator's UVM and covergroup support is recent (5.052/5.054).
+* The register model does not predict UART timing: after a write to
+  UART_TXDATA the UART status/data reads are not scored (counted as masked);
+  the directed test checks them itself.
+
 ## Results
 
 All numbers below were measured in emulation or by the tools named. Source
@@ -236,6 +361,10 @@ files are listed per row.
 | cocotb | 21/21 passed (FIR 6, UART 5, top 10) | `hdl/results/cocotb_summary.md` |
 | Functional coverage | 10 groups, all bins hit (including 256/256 UART byte values and 14/14 SPI write addresses) | `hdl/results/cocotb_summary.md` |
 | Formal | proof PASS, BMC-40 PASS, 3/3 cover targets reached, 3/3 mutants caught | `hdl/results/formal.md` |
+| UVM regression (Verilator 5.054, uvm-core 2020.3.1) | 45/45 runs PASS (2 random tests x 20 seeds, 4 + 1 directed runs); 9527 SPI reads and 6768 FIR outputs checked, 0 mismatches | `hdl/results/uvm/regression.md` |
+| UVM functional coverage, merged | cg_spi 100%, cg_fir_in 100%, cg_fir_out 100% (random tests alone 100% / 98.1% / 55.6%) | `hdl/results/uvm/coverage_report.md` |
+| Structural CDC check | correct design 0 ERROR; 3/3 broken crossings caught (CDC-NOSYNC, CDC-COMBO, CDC-BUS) | `hdl/results/cdc/cdc_lint.md` |
+| Async FIFO formal (multiclock) | proof PASS, BMC-40 PASS, full reachable (frame 16) | `hdl/results/cdc/formal_async_fifo.md` |
 | FIR quantisation | SQNR 79.6 dB vs float; stopband 25.34 dB (float and Q1.15) | `hdl/results/fir_quantization.md` |
 | iCE40 UP5K | 954/5280 LC (536 SB_LUT4), 580 FF, 1/8 DSP, 0 BRAM; Fmax 46.31 MHz (nextpnr, 48 MHz target not met) | `hdl/results/synth/summary.md` |
 | ECP5 25F | 1636 TRELLIS_COMB (LUT4 + carry cells), 580 FF, 1 MULT18, 0 BRAM; Fmax 119.89 MHz (nextpnr, 100 MHz target) | `hdl/results/synth/summary.md` |
@@ -262,7 +391,8 @@ CI (`.github/workflows/ci.yml`) runs only the fast parts:
 * the daemon build and tests;
 * the kernel module against a kernel.org 6.18.7 tree configured from
   defconfig plus this repo's fragments (`scripts/ci_kmod_build.sh`);
-* cocotb, formal and synthesis.
+* cocotb, formal and synthesis;
+* the UVM regression with 3 seeds and the CDC checks (`hdl-uvm-cdc` job).
 
 The Buildroot builds and QEMU tests are local only. Their logs are
 committed in `results/`. The workflow has not been run on GitHub; each step
@@ -282,6 +412,9 @@ was run locally with the same commands.
     real Cortex-A9 or Cortex-A53.
 * **HDL.**
   * Simulated with Verilator and synthesised, but never loaded on an FPGA.
+  * The UVM/CDC work is simulation, formal and a home-made structural
+    check, not a commercial CDC sign-off flow; see the limitations in the
+    UVM + CDC section.
   * Fmax is nextpnr's static timing estimate. iCE40 UP5K misses its
     48 MHz target (46.31 MHz).
   * Formal reachability uses negated assertions checked with ABC BMC
@@ -327,3 +460,9 @@ was run locally with the same commands.
   Linux kernel must be.
 * `br2-external/board/elp/qemu-aarch64/elp-ab.env` and the U-Boot patch
   generated from it: GPL-2.0+, like U-Boot.
+* Third-party tools fetched at build time, not vendored: Accellera
+  uvm-core 2020.3.1 (Apache-2.0), Verilator (LGPL-3.0-only or
+  Artistic-2.0), Yosys and SymbiYosys (ISC), z3 (MIT), micromamba
+  (BSD-3-Clause). `hdl/rtl/cdc/async_fifo.sv` follows the design in
+  C. E. Cummings, "Simulation and Synthesis Techniques for Asynchronous FIFO
+  Design" (SNUG 2002); the code is written for this repo.
