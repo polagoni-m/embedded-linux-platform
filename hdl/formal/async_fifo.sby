@@ -1,0 +1,41 @@
+# SymbiYosys: async FIFO (rtl/cdc/async_fifo.sv, `ifdef FORMAL), multiclock.
+# Both clocks are unconstrained inputs, so every clock ratio and phase
+# relation is covered. Properties: occupancy never above DEPTH (no overflow /
+# underflow), a full FIFO is flagged full, an empty FIFO is flagged empty,
+# Gray copies match the binary pointers and change by at most one bit.
+#   prove      : unbounded proof (ABC PDR)
+#   bmc        : bounded check, 40 steps (ABC bmc3)
+#   reach_full : "never full" as an assertion; expected FAIL = full is reachable
+#   binptr     : same proof on the CDC_BROKEN_BINPTR variant (expected FAIL)
+[tasks]
+prove
+bmc
+reach_full
+binptr
+
+[options]
+multiclock on
+aigsmt none
+prove: mode prove
+bmc: mode bmc
+bmc: depth 40
+reach_full: mode bmc
+reach_full: depth 60
+binptr: mode prove
+
+[engines]
+prove: abc pdr
+bmc: abc bmc3
+reach_full: abc bmc3
+binptr: abc pdr
+
+[script]
+prove: read -formal sync_2ff.sv async_fifo.sv
+bmc: read -formal sync_2ff.sv async_fifo.sv
+reach_full: read -formal -DCOVER_FULL sync_2ff.sv async_fifo.sv
+binptr: read -formal -DCDC_BROKEN_BINPTR sync_2ff.sv async_fifo.sv
+prep -top async_fifo
+
+[files]
+../rtl/cdc/sync_2ff.sv
+../rtl/cdc/async_fifo.sv
