@@ -1,5 +1,9 @@
 # embedded-linux-platform
 
+![QEMU serial console: bad OTA update rolls back to slot A](docs/media/demo.gif)
+
+*QEMU aarch64 serial console during a bad OTA update: U-Boot boots slot B three times, the health check fails each time, and the boot counter rolls back to slot A (excerpt of the committed log `results/aarch64/ota_bad_update_rollback.log`, sped up; QEMU emulation, not hardware)*
+
 An embedded Linux platform built with Buildroot and run entirely in
 emulation:
 
