@@ -319,6 +319,10 @@ and pull request; each step was also run locally with the same commands.
 * **Not a product BSP.** No secure boot of the first stage, no hardening and
   no factory provisioning.
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## Licences
 
 * Project code: MIT (`LICENSE`).
