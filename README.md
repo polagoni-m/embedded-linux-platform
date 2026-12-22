@@ -265,8 +265,8 @@ CI (`.github/workflows/ci.yml`) runs only the fast parts:
 * cocotb, formal and synthesis.
 
 The Buildroot builds and QEMU tests are local only. Their logs are
-committed in `results/`. The workflow has not been run on GitHub; each step
-was run locally with the same commands.
+committed in `results/`. The workflow runs on GitHub Actions on every push
+and pull request; each step was also run locally with the same commands.
 
 ## Limitations
 
@@ -314,8 +314,8 @@ was run locally with the same commands.
   * There is no watchdog. A boot that hangs without panicking is not
     retried until someone resets the machine.
   * Power loss during an update is not tested.
-* **CI.** `.github/workflows/ci.yml` has never run on GitHub. Its steps were
-  run locally with the same commands.
+* **CI covers only the fast parts.** `.github/workflows/ci.yml` runs on GitHub
+  Actions, but the Buildroot builds and QEMU tests are local only.
 * **Not a product BSP.** No secure boot of the first stage, no hardening and
   no factory provisioning.
 
