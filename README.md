@@ -326,6 +326,7 @@ and pull request; each step was also run locally with the same commands.
 ## Docs
 
 - [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+- Extension branch: [`uvm-cdc`](https://github.com/polagoni-m/embedded-linux-platform/tree/uvm-cdc) (SystemVerilog UVM testbench and clock-domain-crossing checks for the FPGA design).
 
 ## Licences
 
