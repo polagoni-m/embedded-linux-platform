@@ -103,3 +103,5 @@ rollback run in `results/aarch64/ota_rollback_summary.txt`.
 * After a rollback, `BOOT_ORDER` stays `B A` with `BOOT_B_LEFT=0`. That
   matches RAUC's behaviour; the next install rewrites both.
 * The tests run on emulated virtio storage and power cuts are not simulated.
+* `elp-ota` installs any bundle with a valid signature, `compatible` field and hash, including one with an
+  older version number. A product would add a version or rollback-index check.

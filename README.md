@@ -364,7 +364,7 @@ files are listed per row.
 | Verified boot: valid boots; tampered kernel, wrong key, unsigned FIT rejected 3x then fallback to slot B | 4/4 passed | `results/tests/test_aarch64_vboot.txt`, `results/aarch64/vboot_*.log` |
 | A/B OTA: good update switches slots; bad update rolls back after 3 attempts; tampered and foreign bundles refused | 3/3 passed | `results/tests/test_aarch64_ota.txt`, `results/aarch64/ota_*` |
 | Daemon host unit tests | 12 tests (51 checks), ctest 2/2 | `results/ci/daemon_host_tests.txt` |
-| Kernel module, Buildroot tree, `W=1` | builds clean; checkpatch `--strict` 0 errors, 0 warnings | `results/ci/module_build_aarch64_W1.log` |
+| Kernel module, Buildroot tree, `W=1` | builds clean (`results/ci/module_build_aarch64_W1.log`); `scripts/ci_kmod_build.sh` also runs checkpatch `--strict`, whose output is not in the committed log | `results/ci/module_build_aarch64_W1.log` |
 | cocotb | 21/21 passed (FIR 6, UART 5, top 10) | `hdl/results/cocotb_summary.md` |
 | Functional coverage | 10 groups, all bins hit (including 256/256 UART byte values and 14/14 SPI write addresses) | `hdl/results/cocotb_summary.md` |
 | Formal | proof PASS, BMC-40 PASS, 3/3 cover targets reached, 3/3 mutants caught | `hdl/results/formal.md` |
@@ -402,8 +402,8 @@ CI (`.github/workflows/ci.yml`) runs only the fast parts:
 * the UVM regression with 3 seeds and the CDC checks (`hdl-uvm-cdc` job).
 
 The Buildroot builds and QEMU tests are local only. Their logs are
-committed in `results/`. The workflow has not been run on GitHub; each step
-was run locally with the same commands.
+committed in `results/`. The workflow runs on GitHub Actions on every push
+and pull request; each step was also run locally with the same commands.
 
 ## Limitations
 
@@ -454,8 +454,8 @@ was run locally with the same commands.
   * There is no watchdog. A boot that hangs without panicking is not
     retried until someone resets the machine.
   * Power loss during an update is not tested.
-* **CI.** `.github/workflows/ci.yml` has never run on GitHub. Its steps were
-  run locally with the same commands.
+* **CI covers the fast parts.** `.github/workflows/ci.yml` runs on GitHub
+  Actions; the Buildroot builds and QEMU tests are local only.
 * **Not a product BSP.** No secure boot of the first stage, no hardening and
   no factory provisioning.
 
